@@ -1,6 +1,6 @@
 // Service worker: tiene in memoria i file dell'app, così si apre anche senza connessione.
 // A ogni nuova versione cambia VERSIONE (lo fa strumenti/pacchetto-web.mjs) e i file vengono aggiornati.
-const VERSIONE = "2.1.0-mxkh5lgl";
+const VERSIONE = "2.1.1-mxki1w9u";
 const CACHE = "linea-del-tempo-" + VERSIONE;
 const FILE = [
   "./", "index.html", "stile.css", "dist/app.js", "manifest.webmanifest", "icona.png",

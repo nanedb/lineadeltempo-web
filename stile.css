@@ -373,3 +373,8 @@ button { white-space: nowrap; }
 .avviso button:not(.primario) { background: transparent; border-color: transparent; color: #fff; }
 .avviso button:not(.primario):hover { background: rgba(255,255,255,.12); }
 #file-word[hidden], #dimentica-word[hidden] { display: none; }
+@media (min-width: 1101px) and (max-width: 1320px) {
+  #cerca { width: 200px; }
+  #periodo { max-width: 150px; }
+  .vista { font-size: 20px; }
+}

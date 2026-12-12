@@ -18244,7 +18244,7 @@ ${corpo2}
   var diBase = (id) => ID_PROVA.has(id) || idBase.has(id);
   var eventiScelti = () => {
     const salvati = new Map(miei.map((e) => [e.id, e]));
-    const base = [...impostazioni.datiProva || archivioVuoto ? EVENTI : [], ...eventiBase];
+    const base = [...impostazioni.datiProva ? EVENTI : [], ...eventiBase];
     const visti = new Set(base.map((e) => e.id));
     return [
       ...base.map((e) => salvati.get(e.id) ?? e),
@@ -18486,7 +18486,7 @@ ${corpo2}
       dove.textContent = testoNuovi(r);
       if (r.aggiunti.length) {
         chiudi();
-        await leggiArchivio(false);
+        await leggiArchivio(archivioVuoto);
       }
     } catch (err3) {
       dove.textContent = "Non \xE8 stato possibile leggere il documento: " + (err3 instanceof Error ? err3.message : String(err3));
@@ -18554,6 +18554,17 @@ ${corpo2}
     benvenuto.hidden = true;
   }
   $3("#benvenuto-importa").addEventListener("click", apriImporta);
+  $3("#benvenuto-word").addEventListener("click", async () => {
+    const f = await scegliFile();
+    if (f) await daWord(f, $3("#benvenuto-testo"));
+  });
+  $3("#benvenuto-prova").addEventListener("click", () => {
+    if (!boxProva.checked) {
+      boxProva.checked = true;
+      boxProva.dispatchEvent(new Event("change"));
+    }
+    chiudiBenvenuto();
+  });
   $3("#benvenuto-chiudi").addEventListener("click", chiudiBenvenuto);
   function riapri() {
     const e = nastro.selezionato ? indice.get(nastro.selezionato) : void 0;
@@ -18563,7 +18574,8 @@ ${corpo2}
   boxProva.checked = impostazioni.datiProva;
   boxProva.addEventListener("change", () => {
     impostazioni.datiProva = boxProva.checked;
-    chiudiBenvenuto();
+    if (boxProva.checked || !archivioVuoto) chiudiBenvenuto();
+    else mostraBenvenuto();
     salvaImpostazioni();
     chiudi();
     carica();
@@ -18597,11 +18609,9 @@ ${corpo2}
     indice = perId();
     if (primaVolta) nastro.vistaIntera();
     else ricaricaMantenendoVista();
-    if (archivioVuoto) mostraBenvenuto();
-    else {
-      chiudiBenvenuto();
-      chiediPersistenza();
-    }
+    if (archivioVuoto && !impostazioni.datiProva) mostraBenvenuto();
+    else chiudiBenvenuto();
+    if (!archivioVuoto) chiediPersistenza();
   }
   leggiArchivio(true).then(() => controllaWord());
   var inserimento = creaInserimento({

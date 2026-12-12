@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icone/icona-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="stile.css?v=2.1.0">
+  <link rel="stylesheet" href="stile.css?v=2.1.1">
 </head>
 <body>
   <header>
@@ -41,10 +41,12 @@
     <div id="avviso" class="avviso" hidden><span id="avviso-testo"></span><button id="avviso-azione" class="testo primario" hidden></button><button id="avviso-chiudi" title="Chiudi">✕</button></div>
     <div id="benvenuto" class="benvenuto" hidden>
       <h2>Benvenuto nella Linea del tempo</h2>
-      <p id="benvenuto-testo">Su questo dispositivo non ci sono ancora eventi salvati: per ora vedi i dati di prova. Se hai un backup o il file dei dati, importalo.</p>
+      <p id="benvenuto-testo">Su questo dispositivo la linea è ancora vuota. Puoi importare un backup o il file dei dati, leggere gli eventi dal documento Word degli appunti, oppure guardare i dati di prova. Puoi anche cominciare da zero con "+ Evento".</p>
       <div class="riga-pulsanti">
         <button id="benvenuto-importa" class="testo primario">Importa dati…</button>
-        <button id="benvenuto-chiudi" class="testo">Più tardi</button>
+        <button id="benvenuto-word" class="testo">Leggi da Word…</button>
+        <button id="benvenuto-prova" class="testo">Dati di prova</button>
+        <button id="benvenuto-chiudi" class="testo">Chiudi</button>
       </div>
     </div>
   </main>
@@ -282,6 +284,6 @@
     </div>
   </div>
 
-  <script src="dist/app.js?v=2.1.0"></script>
+  <script src="dist/app.js?v=2.1.1"></script>
 </body>
 </html>
