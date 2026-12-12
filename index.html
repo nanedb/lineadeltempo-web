@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icone/icona-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="stile.css?v=2.0.0">
+  <link rel="stylesheet" href="stile.css?v=2.1.0">
 </head>
 <body>
   <header>
@@ -38,6 +38,7 @@
   <main>
     <canvas id="nastro"></canvas>
     <aside id="scheda"><div id="scheda-corpo"></div></aside>
+    <div id="avviso" class="avviso" hidden><span id="avviso-testo"></span><button id="avviso-azione" class="testo primario" hidden></button><button id="avviso-chiudi" title="Chiudi">✕</button></div>
     <div id="benvenuto" class="benvenuto" hidden>
       <h2>Benvenuto nella Linea del tempo</h2>
       <p id="benvenuto-testo">Su questo dispositivo non ci sono ancora eventi salvati: per ora vedi i dati di prova. Se hai un backup o il file dei dati, importalo.</p>
@@ -76,6 +77,17 @@
       </section>
 
       <section>
+        <h3>Appunti in Word</h3>
+        <p class="nota">Aggiunge gli eventi scritti nel documento Word degli appunti che non sono ancora sul nastro. Quelli già presenti restano come sono, anche se li hai modificati o cancellati qui.</p>
+        <div class="riga-pulsanti">
+          <button id="aggiorna-word" class="testo">Aggiorna da Word…</button>
+          <button id="dimentica-word" class="testo" hidden>Dimentica il file</button>
+        </div>
+        <p id="file-word" class="nota" hidden></p>
+        <span id="esito-word" class="nota"></span>
+      </section>
+
+      <section>
         <h3>Backup</h3>
         <p class="nota">I dati restano in questo browser, su questo dispositivo. Salva ogni tanto un backup, e usalo per portare i dati su un altro computer, tablet o telefono.</p>
         <label class="spunta piccola"><input id="backup-contenuti" type="checkbox" checked> Con le immagini e i contenuti scaricati (file più grande)</label>
@@ -83,7 +95,7 @@
           <button id="backup" class="testo">Salva backup</button>
           <button id="importa" class="testo">Importa…</button>
         </div>
-        <p class="nota">Si possono importare un backup (.json) o il database dell'app per Windows (cronologia.db). Gli eventi con lo stesso nome vengono aggiornati, gli altri restano.</p>
+        <p class="nota">Si possono importare un backup (.json), il documento Word degli appunti (.docx) o il database dell'app per Windows (cronologia.db). Gli eventi con lo stesso nome vengono aggiornati, gli altri restano.</p>
         <span id="esito-dati" class="nota"></span>
       </section>
 
@@ -270,6 +282,6 @@
     </div>
   </div>
 
-  <script src="dist/app.js?v=2.0.0"></script>
+  <script src="dist/app.js?v=2.1.0"></script>
 </body>
 </html>

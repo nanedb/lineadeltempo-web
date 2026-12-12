@@ -1084,11 +1084,11 @@
 
   // src/archivio.ts
   var NOME = "linea-del-tempo";
-  var CONTENITORI = ["base", "eventi", "cache", "immagini"];
+  var CONTENITORI = ["base", "eventi", "cache", "immagini", "varie"];
   var aperto;
   function db() {
     return aperto ?? (aperto = new Promise((ok, ko) => {
-      const r = indexedDB.open(NOME, 1);
+      const r = indexedDB.open(NOME, 2);
       r.onupgradeneeded = () => {
         const d = r.result;
         for (const c of CONTENITORI) if (!d.objectStoreNames.contains(c)) d.createObjectStore(c);
@@ -1129,7 +1129,7 @@
     const d = await db();
     const s = d.transaction(c).objectStore(c);
     const [chiavi, valori2] = await Promise.all([attendi(s.getAllKeys()), attendi(s.getAll())]);
-    return chiavi.map((k, i2) => ({ chiave: String(k), valore: valori2[i2] }));
+    return chiavi.map((k, i3) => ({ chiave: String(k), valore: valori2[i3] }));
   }
   async function conta(c) {
     const d = await db();
@@ -1402,9 +1402,9 @@
     let inModifica = null;
     for (const r of Object.values(righe)) {
       const sel = $(".mese", r);
-      MESI2.forEach((m, i2) => {
+      MESI2.forEach((m, i3) => {
         const o = document.createElement("option");
-        o.value = String(i2 + 1);
+        o.value = String(i3 + 1);
         o.textContent = m;
         sel.appendChild(o);
       });
@@ -1431,7 +1431,7 @@
       $(".anno", righe.fine).required = tipo() === "periodo";
       anteprima();
     }));
-    function leggiData(r) {
+    function leggiData2(r) {
       const anno = Number($(".anno", r).value);
       if (!anno || anno < 1) return null;
       const era = $(".era", r).value;
@@ -1450,11 +1450,11 @@
     function raccogli() {
       const t = titolo.value.trim();
       if (!t) return "Manca il titolo.";
-      const inizio = leggiData(righe.inizio);
+      const inizio = leggiData2(righe.inizio);
       if (!inizio) return "Manca l'anno di inizio.";
       let fine2;
       if (tipo() === "periodo") {
-        fine2 = leggiData(righe.fine) ?? void 0;
+        fine2 = leggiData2(righe.fine) ?? void 0;
         if (!fine2) return "Manca l'anno di fine del periodo.";
         const ti = inizio.a + ((inizio.m ?? 1) - 1) / 12, tf = fine2.a + ((fine2.m ?? 1) - 1) / 12;
         if (tf < ti) return "La fine viene prima dell'inizio.";
@@ -1483,7 +1483,7 @@
       const r = raccogli();
       const ev = typeof r === "string" ? null : r;
       const cat = CATEGORIE[modulo.querySelector('input[name="cat"]:checked')?.value ?? "storia"];
-      const ini = leggiData(righe.inizio), fin = tipo() === "periodo" ? leggiData(righe.fine) ?? void 0 : void 0;
+      const ini = leggiData2(righe.inizio), fin = tipo() === "periodo" ? leggiData2(righe.fine) ?? void 0 : void 0;
       const data = ini ? testoIntervallo(ini, fin, circa.checked) : "data da scegliere";
       const tit = titolo.value.trim() || "Titolo";
       $("#ins-chip").innerHTML = `<span class="pallino" style="background:${cat.colore}"></span><b>${dip.esc(tit)}</b><span>${dip.esc(data)}</span>`;
@@ -1621,15 +1621,15 @@
     if ("object" != _typeof(t) || !t) return t;
     var e = t[Symbol.toPrimitive];
     if (void 0 !== e) {
-      var i2 = e.call(t, r || "default");
-      if ("object" != _typeof(i2)) return i2;
+      var i3 = e.call(t, r || "default");
+      if ("object" != _typeof(i3)) return i3;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
     return ("string" === r ? String : Number)(t);
   }
   function toPropertyKey(t) {
-    var i2 = toPrimitive(t, "string");
-    return "symbol" == _typeof(i2) ? i2 : i2 + "";
+    var i3 = toPrimitive(t, "string");
+    return "symbol" == _typeof(i3) ? i3 : i3 + "";
   }
   function _defineProperty(e, r, t) {
     return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
@@ -1867,12 +1867,12 @@
   }
   function _objectWithoutProperties(e, t) {
     if (null == e) return {};
-    var o, r, i2 = _objectWithoutPropertiesLoose(e, t);
+    var o, r, i3 = _objectWithoutPropertiesLoose(e, t);
     if (Object.getOwnPropertySymbols) {
       var s = Object.getOwnPropertySymbols(e);
-      for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i2[o] = e[o]);
+      for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i3[o] = e[o]);
     }
-    return i2;
+    return i3;
   }
   function ownKeys(e, r) {
     var t = Object.keys(e);
@@ -2117,7 +2117,7 @@
     const items = Array.isArray(input) ? input : [input];
     const standalone = (declaration === null || declaration === void 0 ? void 0 : declaration.standalone) ? ` standalone="${escapeAll(declaration.standalone)}"` : "";
     const out = [declaration === void 0 ? "" : `<?xml version="1.0" encoding="${escapeAll(declaration.encoding || "UTF-8")}"${standalone}?>${indent ? "\n" : ""}`];
-    items.forEach((item, i2) => write(item, indent, "", i2 === items.length - 1, out));
+    items.forEach((item, i3) => write(item, indent, "", i3 === items.length - 1, out));
     return out.join("");
   };
   var stringifyAttributes = (attributes) => Object.entries(attributes !== null && attributes !== void 0 ? attributes : {}).flatMap(([key, value]) => value === void 0 || value === null ? [] : [` ${key}="${escapeAll(String(value))}"`]).join("");
@@ -2571,17 +2571,17 @@
       2,
       4
     ].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
-    const max2 = Math.max(red, green, blue);
+    const max3 = Math.max(red, green, blue);
     const min = Math.min(red, green, blue);
-    const lightness = (max2 + min) / 2;
-    const range = max2 - min;
+    const lightness = (max3 + min) / 2;
+    const range = max3 - min;
     if (range === 0) return {
       hue: 0,
       saturation: 0,
       lightness
     };
     return {
-      hue: (max2 === red ? ((green - blue) / range + 6) % 6 : max2 === green ? (blue - red) / range + 2 : (red - green) / range + 4) * 60,
+      hue: (max3 === red ? ((green - blue) / range + 6) % 6 : max3 === green ? (blue - red) / range + 2 : (red - green) / range + 4) * 60,
       saturation: range / (1 - Math.abs(2 * lightness - 1)),
       lightness
     };
@@ -3035,15 +3035,15 @@
   var customAlphabet = (alphabet, defaultSize = 21) => {
     return (size = defaultSize) => {
       let id = "";
-      let i2 = size | 0;
-      while (i2-- > 0) id += alphabet[Math.random() * alphabet.length | 0];
+      let i3 = size | 0;
+      while (i3-- > 0) id += alphabet[Math.random() * alphabet.length | 0];
       return id;
     };
   };
   var nanoid = (size = 21) => {
     let id = "";
-    let i2 = size | 0;
-    while (i2-- > 0) id += urlAlphabet[Math.random() * 64 | 0];
+    let i3 = size | 0;
+    while (i3-- > 0) id += urlAlphabet[Math.random() * 64 | 0];
     return id;
   };
   var paddedWords = (data) => {
@@ -3059,8 +3059,8 @@
     for (let index = 0; index < bytes.length; index++) bytes[index] = words[index >> 2] >>> 24 - (index & 3) * 8;
     return bytes;
   };
-  var rotateLeft = (word, bits2) => word << bits2 | word >>> 32 - bits2;
-  var rotateRight = (word, bits2) => word >>> bits2 | word << 32 - bits2;
+  var rotateLeft = (word, bits3) => word << bits3 | word >>> 32 - bits3;
+  var rotateRight = (word, bits3) => word >>> bits3 | word << 32 - bits3;
   var SHA1_INITIAL_HASH = [
     1732584193,
     4023233417,
@@ -3517,7 +3517,7 @@
       _defineProperty(this, "following", []);
       this.properties = new RunProperties(options);
       this.root.push(this.properties);
-      if (options.break) for (let i2 = 0; i2 < options.break; i2++) this.root.push(createBreak());
+      if (options.break) for (let i3 = 0; i3 < options.break; i3++) this.root.push(createBreak());
       if (options.children) for (const [index, child2] of options.children.entries()) {
         if (elementOf(child2) === "w:r") {
           const rest = options.children.slice(index + 1);
@@ -3715,11 +3715,11 @@
     }
   };
   var Extents = class extends XmlComponent {
-    constructor(x2, y) {
+    constructor(x3, y) {
       super("a:ext");
       _defineProperty(this, "attributes", void 0);
       this.attributes = new ExtentsAttributes({
-        cx: x2,
+        cx: x3,
         cy: y
       });
       this.root.push(this.attributes);
@@ -3735,10 +3735,10 @@
     }
   };
   var Offset = class extends XmlComponent {
-    constructor(x2, y) {
+    constructor(x3, y) {
       super("a:off");
       this.root.push(new OffsetAttributes({
-        x: x2 !== null && x2 !== void 0 ? x2 : 0,
+        x: x3 !== null && x3 !== void 0 ? x3 : 0,
         y: y !== null && y !== void 0 ? y : 0
       }));
     }
@@ -4073,8 +4073,8 @@
       }));
     }
     prepForXml(context) {
-      for (let i2 = context.stack.length - 1; i2 >= 0; i2--) {
-        const element = context.stack[i2];
+      for (let i3 = context.stack.length - 1; i3 >= 0; i3--) {
+        const element = context.stack[i3];
         if (!(element instanceof ConcreteHyperlink)) continue;
         this.root.push(element.createDrawingClick(context, false));
         break;
@@ -4294,12 +4294,12 @@
     }
   });
   var WRAP_POLYGON_SIZE = 21600;
-  var createPoint = (name, { x: x2, y }) => new BuilderElement({
+  var createPoint = (name, { x: x3, y }) => new BuilderElement({
     name,
     attributes: {
       x: {
         key: "x",
-        value: x2
+        value: x3
       },
       y: {
         key: "y",
@@ -4486,8 +4486,8 @@
       if (this.link) {
         this.link.addRelationship(context);
         this.root.push(this.link.createClick(true));
-      } else for (let i2 = context.stack.length - 1; i2 >= 0; i2--) {
-        const element = context.stack[i2];
+      } else for (let i3 = context.stack.length - 1; i3 >= 0; i3--) {
+        const element = context.stack[i3];
         if (!(element instanceof ConcreteHyperlink)) continue;
         this.root.push(element.createDrawingClick(context, true));
         break;
@@ -4525,12 +4525,12 @@
     if (value !== void 0 && value > MAX_EXTENT) throw new Error(`Invalid drawing ${dimension} ${value} EMUs (${Math.round(value / EMUS_PER_PIXEL$1)} pixels). Word won't open a drawing with a ${dimension} over ${MAX_EXTENT} EMUs (${Math.floor(MAX_EXTENT / EMUS_PER_PIXEL$1)} pixels). Sizes such as an ImageRun's transformation are in pixels, not EMUs`);
     return value;
   };
-  var createExtent = ({ x: x2, y }) => new BuilderElement({
+  var createExtent = ({ x: x3, y }) => new BuilderElement({
     name: "wp:extent",
     attributes: {
       x: {
         key: "cx",
-        value: checkExtent("width", x2)
+        value: checkExtent("width", x3)
       },
       y: {
         key: "cy",
@@ -5735,8 +5735,8 @@
       if (!result || !this.paraId) return result;
       const commentChildren = result["w:comment"];
       if (!Array.isArray(commentChildren)) return result;
-      for (let i2 = commentChildren.length - 1; i2 >= 0; i2--) {
-        const child2 = commentChildren[i2];
+      for (let i3 = commentChildren.length - 1; i3 >= 0; i3--) {
+        const child2 = commentChildren[i3];
         if (child2 && typeof child2 === "object" && "w:p" in child2) {
           const pChildren = child2["w:p"];
           if (Array.isArray(pChildren)) pChildren.unshift({ _attr: {
@@ -6418,7 +6418,7 @@
         fontKey: file.fontKey
       }])))));
       this.relationships = new Relationships();
-      for (let i2 = 0; i2 < this.files.length; i2++) this.relationships.addRelationship(i2 + 1, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/font", `fonts/font${i2 + 1}.odttf`);
+      for (let i3 = 0; i3 < this.files.length; i3++) this.relationships.addRelationship(i3 + 1, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/font", `fonts/font${i3 + 1}.odttf`);
     }
     get View() {
       return this.fontTable;
@@ -7192,8 +7192,8 @@
     */
     getSectionPropertiesFor(child2) {
       const start = child2 ? Math.max(this.root.indexOf(child2), 0) : 0;
-      for (let i2 = start; i2 < this.root.length; i2++) {
-        const component = this.root[i2];
+      for (let i3 = start; i3 < this.root.length; i3++) {
+        const component = this.root[i3];
         if (component instanceof SectionProperties) return component;
         const section = this.sectionParagraphs.get(component);
         if (section) return section;
@@ -7363,7 +7363,7 @@
       }
     }
     for (const { start, span, width: cellWidth } of spanningCells) {
-      const columns = Array.from({ length: span }, (_, i2) => start + i2).filter((column) => column < columnCount);
+      const columns = Array.from({ length: span }, (_, i3) => start + i3).filter((column) => column < columnCount);
       const unresolvedSpanColumns = columns.filter((column) => widths[column] === void 0);
       const remaining = cellWidth - columns.reduce((sum, column) => {
         var _widths$column;
@@ -11235,9 +11235,9 @@
   ]);
   var freb = function(eb, start) {
     var b = new u16(31);
-    for (var i2 = 0; i2 < 31; ++i2) b[i2] = start += 1 << eb[i2 - 1];
+    for (var i3 = 0; i3 < 31; ++i3) b[i3] = start += 1 << eb[i3 - 1];
     var r = new i32(b[30]);
-    for (var i2 = 1; i2 < 30; ++i2) for (var j = b[i2]; j < b[i2 + 1]; ++j) r[j] = j - b[i2] << 5 | i2;
+    for (var i3 = 1; i3 < 30; ++i3) for (var j = b[i3]; j < b[i3 + 1]; ++j) r[j] = j - b[i3] << 5 | i3;
     return {
       b,
       r
@@ -11261,24 +11261,24 @@
   var i;
   var hMap = (function(cd, mb, r) {
     var s = cd.length;
-    var i2 = 0;
+    var i3 = 0;
     var l = new u16(mb);
-    for (; i2 < s; ++i2) if (cd[i2]) ++l[cd[i2] - 1];
+    for (; i3 < s; ++i3) if (cd[i3]) ++l[cd[i3] - 1];
     var le = new u16(mb);
-    for (i2 = 1; i2 < mb; ++i2) le[i2] = le[i2 - 1] + l[i2 - 1] << 1;
+    for (i3 = 1; i3 < mb; ++i3) le[i3] = le[i3 - 1] + l[i3 - 1] << 1;
     var co;
     if (r) {
       co = new u16(1 << mb);
       var rvb = 15 - mb;
-      for (i2 = 0; i2 < s; ++i2) if (cd[i2]) {
-        var sv = i2 << 4 | cd[i2];
-        var r_1 = mb - cd[i2];
-        var v = le[cd[i2] - 1]++ << r_1;
+      for (i3 = 0; i3 < s; ++i3) if (cd[i3]) {
+        var sv = i3 << 4 | cd[i3];
+        var r_1 = mb - cd[i3];
+        var v = le[cd[i3] - 1]++ << r_1;
         for (var m = v | (1 << r_1) - 1; v <= m; ++v) co[rev[v] >> rvb] = sv;
       }
     } else {
       co = new u16(s);
-      for (i2 = 0; i2 < s; ++i2) if (cd[i2]) co[i2] = rev[le[cd[i2] - 1]++] >> 15 - cd[i2];
+      for (i3 = 0; i3 < s; ++i3) if (cd[i3]) co[i3] = rev[le[cd[i3] - 1]++] >> 15 - cd[i3];
     }
     return co;
   });
@@ -11300,7 +11300,7 @@
   var fdrm = /* @__PURE__ */ hMap(fdt, 5, 1);
   var max = function(a) {
     var m = a[0];
-    for (var i2 = 1; i2 < a.length; ++i2) if (a[i2] > m) m = a[i2];
+    for (var i3 = 1; i3 < a.length; ++i3) if (a[i3] > m) m = a[i3];
     return m;
   };
   var bits = function(d, p, m) {
@@ -11381,21 +11381,21 @@
           pos += 14;
           var ldt = new u8(tl);
           var clt = new u8(19);
-          for (var i2 = 0; i2 < hcLen; ++i2) clt[clim[i2]] = bits(dat, pos + i2 * 3, 7);
+          for (var i3 = 0; i3 < hcLen; ++i3) clt[clim[i3]] = bits(dat, pos + i3 * 3, 7);
           pos += hcLen * 3;
           var clb = max(clt), clbmsk = (1 << clb) - 1;
           var clm = hMap(clt, clb, 1);
-          for (var i2 = 0; i2 < tl; ) {
+          for (var i3 = 0; i3 < tl; ) {
             var r = clm[bits(dat, pos, clbmsk)];
             pos += r & 15;
             var s = r >> 4;
-            if (s < 16) ldt[i2++] = s;
+            if (s < 16) ldt[i3++] = s;
             else {
               var c = 0, n = 0;
-              if (s == 16) n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i2 - 1];
+              if (s == 16) n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i3 - 1];
               else if (s == 17) n = 3 + bits(dat, pos, 7), pos += 3;
               else if (s == 18) n = 11 + bits(dat, pos, 127), pos += 7;
-              while (n--) ldt[i2++] = c;
+              while (n--) ldt[i3++] = c;
             }
           }
           var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
@@ -11427,8 +11427,8 @@
         } else {
           var add = sym - 254;
           if (sym > 264) {
-            var i2 = sym - 257, b = fleb[i2];
-            add = bits(dat, pos, (1 << b) - 1) + fl[i2];
+            var i3 = sym - 257, b = fleb[i3];
+            add = bits(dat, pos, (1 << b) - 1) + fl[i3];
             pos += b;
           }
           var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
@@ -11473,9 +11473,9 @@
   };
   var hTree = function(d, mb) {
     var t = [];
-    for (var i2 = 0; i2 < d.length; ++i2) if (d[i2]) t.push({
-      s: i2,
-      f: d[i2]
+    for (var i3 = 0; i3 < d.length; ++i3) if (d[i3]) t.push({
+      s: i3,
+      f: d[i3]
     });
     var s = t.length;
     var t2 = t.slice();
@@ -11516,17 +11516,17 @@
       };
     }
     var maxSym = t2[0].s;
-    for (var i2 = 1; i2 < s; ++i2) if (t2[i2].s > maxSym) maxSym = t2[i2].s;
+    for (var i3 = 1; i3 < s; ++i3) if (t2[i3].s > maxSym) maxSym = t2[i3].s;
     var tr = new u16(maxSym + 1);
     var mbt = ln(t[i1 - 1], tr, 0);
     if (mbt > mb) {
-      var i2 = 0, dt = 0;
+      var i3 = 0, dt = 0;
       var lft = mbt - mb, cst = 1 << lft;
       t2.sort(function(a, b) {
         return tr[b.s] - tr[a.s] || a.f - b.f;
       });
-      for (; i2 < s; ++i2) {
-        var i2_1 = t2[i2].s;
+      for (; i3 < s; ++i3) {
+        var i2_1 = t2[i3].s;
         if (tr[i2_1] > mb) {
           dt += cst - (1 << mbt - tr[i2_1]);
           tr[i2_1] = mb;
@@ -11534,12 +11534,12 @@
       }
       dt >>= lft;
       while (dt > 0) {
-        var i2_2 = t2[i2].s;
+        var i2_2 = t2[i3].s;
         if (tr[i2_2] < mb) dt -= 1 << mb - tr[i2_2]++ - 1;
-        else ++i2;
+        else ++i3;
       }
-      for (; i2 >= 0 && dt; --i2) {
-        var i2_3 = t2[i2].s;
+      for (; i3 >= 0 && dt; --i3) {
+        var i2_3 = t2[i3].s;
         if (tr[i2_3] == mb) {
           --tr[i2_3];
           ++dt;
@@ -11563,7 +11563,7 @@
     var w = function(v) {
       cl[cli++] = v;
     };
-    for (var i2 = 1; i2 <= s; ++i2) if (c[i2] == cln && i2 != s) ++cls;
+    for (var i3 = 1; i3 <= s; ++i3) if (c[i3] == cln && i3 != s) ++cls;
     else {
       if (!cln && cls > 2) {
         for (; cls > 138; cls -= 138) w(32754);
@@ -11578,7 +11578,7 @@
       }
       while (cls--) w(cln);
       cls = 1;
-      cln = c[i2];
+      cln = c[i3];
     }
     return {
       c: cl.subarray(0, cli),
@@ -11587,7 +11587,7 @@
   };
   var clen = function(cf, cl) {
     var l = 0;
-    for (var i2 = 0; i2 < cl.length; ++i2) l += cf[i2] * cl[i2];
+    for (var i3 = 0; i3 < cl.length; ++i3) l += cf[i3] * cl[i3];
     return l;
   };
   var wfblk = function(out, pos, dat) {
@@ -11597,19 +11597,19 @@
     out[o + 1] = s >> 8;
     out[o + 2] = out[o] ^ 255;
     out[o + 3] = out[o + 1] ^ 255;
-    for (var i2 = 0; i2 < s; ++i2) out[o + i2 + 4] = dat[i2];
+    for (var i3 = 0; i3 < s; ++i3) out[o + i3 + 4] = dat[i3];
     return (o + 4 + s) * 8;
   };
   var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
     wbits(out, p++, final);
     ++lf[256];
-    var _a2 = hTree(lf, 15), dlt = _a2.t, mlb = _a2.l;
-    var _b2 = hTree(df, 15), ddt = _b2.t, mdb = _b2.l;
+    var _a3 = hTree(lf, 15), dlt = _a3.t, mlb = _a3.l;
+    var _b3 = hTree(df, 15), ddt = _b3.t, mdb = _b3.l;
     var _c = lc(dlt), lclt = _c.c, nlc = _c.n;
     var _d = lc(ddt), lcdt = _d.c, ndc = _d.n;
     var lcfreq = new u16(19);
-    for (var i2 = 0; i2 < lclt.length; ++i2) ++lcfreq[lclt[i2] & 31];
-    for (var i2 = 0; i2 < lcdt.length; ++i2) ++lcfreq[lcdt[i2] & 31];
+    for (var i3 = 0; i3 < lclt.length; ++i3) ++lcfreq[lclt[i3] & 31];
+    for (var i3 = 0; i3 < lcdt.length; ++i3) ++lcfreq[lcdt[i3] & 31];
     var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
     var nlcc = 19;
     for (; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc) ;
@@ -11626,20 +11626,20 @@
       wbits(out, p + 5, ndc - 1);
       wbits(out, p + 10, nlcc - 4);
       p += 14;
-      for (var i2 = 0; i2 < nlcc; ++i2) wbits(out, p + 3 * i2, lct[clim[i2]]);
+      for (var i3 = 0; i3 < nlcc; ++i3) wbits(out, p + 3 * i3, lct[clim[i3]]);
       p += 3 * nlcc;
       var lcts = [lclt, lcdt];
       for (var it = 0; it < 2; ++it) {
         var clct = lcts[it];
-        for (var i2 = 0; i2 < clct.length; ++i2) {
-          var len = clct[i2] & 31;
+        for (var i3 = 0; i3 < clct.length; ++i3) {
+          var len = clct[i3] & 31;
           wbits(out, p, llm[len]), p += lct[len];
-          if (len > 15) wbits(out, p, clct[i2] >> 5 & 127), p += clct[i2] >> 12;
+          if (len > 15) wbits(out, p, clct[i3] >> 5 & 127), p += clct[i3] >> 12;
         }
       }
     } else lm = flm, ll = flt, dm = fdm, dl = fdt;
-    for (var i2 = 0; i2 < li; ++i2) {
-      var sym = syms[i2];
+    for (var i3 = 0; i3 < li; ++i3) {
+      var sym = syms[i3];
       if (sym > 255) {
         var len = sym >> 18 & 31;
         wbits16(out, p, lm[len + 257]), p += ll[len + 257];
@@ -11677,41 +11677,41 @@
       var msk_1 = (1 << plvl) - 1;
       var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
       var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
-      var hsh = function(i3) {
-        return (dat[i3] ^ dat[i3 + 1] << bs1_1 ^ dat[i3 + 2] << bs2_1) & msk_1;
+      var hsh = function(i4) {
+        return (dat[i4] ^ dat[i4 + 1] << bs1_1 ^ dat[i4 + 2] << bs2_1) & msk_1;
       };
       var syms = new i32(25e3);
       var lf = new u16(288), df = new u16(32);
-      var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, wi = st.w || 0, bs = 0;
-      for (; i2 + 2 < s; ++i2) {
-        var hv = hsh(i2);
-        var imod = i2 & 32767, pimod = head[hv];
+      var lc_1 = 0, eb = 0, i3 = st.i || 0, li = 0, wi = st.w || 0, bs = 0;
+      for (; i3 + 2 < s; ++i3) {
+        var hv = hsh(i3);
+        var imod = i3 & 32767, pimod = head[hv];
         prev[imod] = pimod;
         head[hv] = imod;
-        if (wi <= i2) {
-          var rem = s - i2;
+        if (wi <= i3) {
+          var rem = s - i3;
           if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
-            pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i2 - bs, pos);
-            li = lc_1 = eb = 0, bs = i2;
+            pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i3 - bs, pos);
+            li = lc_1 = eb = 0, bs = i3;
             for (var j = 0; j < 286; ++j) lf[j] = 0;
             for (var j = 0; j < 30; ++j) df[j] = 0;
           }
           var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
-          if (rem > 2 && hv == hsh(i2 - dif)) {
+          if (rem > 2 && hv == hsh(i3 - dif)) {
             var maxn = Math.min(n, rem) - 1;
-            var maxd = Math.min(32767, i2);
+            var maxd = Math.min(32767, i3);
             var ml = Math.min(258, rem);
             while (dif <= maxd && --ch_1 && imod != pimod) {
-              if (dat[i2 + l] == dat[i2 + l - dif]) {
+              if (dat[i3 + l] == dat[i3 + l - dif]) {
                 var nl = 0;
-                for (; nl < ml && dat[i2 + nl] == dat[i2 + nl - dif]; ++nl) ;
+                for (; nl < ml && dat[i3 + nl] == dat[i3 + nl - dif]; ++nl) ;
                 if (nl > l) {
                   l = nl, d = dif;
                   if (nl > maxn) break;
                   var mmd = Math.min(dif, nl - 2);
                   var md = 0;
                   for (var j = 0; j < mmd; ++j) {
-                    var ti = i2 - dif + j & 32767;
+                    var ti = i3 - dif + j & 32767;
                     var cd = ti - prev[ti] & 32767;
                     if (cd > md) md = cd, pimod = ti;
                   }
@@ -11727,32 +11727,32 @@
             eb += fleb[lin] + fdeb[din];
             ++lf[257 + lin];
             ++df[din];
-            wi = i2 + l;
+            wi = i3 + l;
             ++lc_1;
           } else {
-            syms[li++] = dat[i2];
-            ++lf[dat[i2]];
+            syms[li++] = dat[i3];
+            ++lf[dat[i3]];
           }
         }
       }
-      for (i2 = Math.max(i2, wi); i2 < s; ++i2) {
-        syms[li++] = dat[i2];
-        ++lf[dat[i2]];
+      for (i3 = Math.max(i3, wi); i3 < s; ++i3) {
+        syms[li++] = dat[i3];
+        ++lf[dat[i3]];
       }
-      pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i2 - bs, pos);
+      pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i3 - bs, pos);
       if (!lst) {
         st.r = pos & 7 | w[pos / 8 | 0] << 3;
         pos -= 7;
-        st.h = head, st.p = prev, st.i = i2, st.w = wi;
+        st.h = head, st.p = prev, st.i = i3, st.w = wi;
       }
     } else {
-      for (var i2 = st.w || 0; i2 < s + lst; i2 += 65535) {
-        var e = i2 + 65535;
+      for (var i3 = st.w || 0; i3 < s + lst; i3 += 65535) {
+        var e = i3 + 65535;
         if (e >= s) {
           w[pos / 8 | 0] = lst;
           e = s;
         }
-        pos = wfblk(w, pos + 1, dat.subarray(i2, e));
+        pos = wfblk(w, pos + 1, dat.subarray(i3, e));
       }
       st.i = s;
     }
@@ -11760,10 +11760,10 @@
   };
   var crct = /* @__PURE__ */ (function() {
     var t = /* @__PURE__ */ new Int32Array(256);
-    for (var i2 = 0; i2 < 256; ++i2) {
-      var c = i2, k = 9;
+    for (var i3 = 0; i3 < 256; ++i3) {
+      var c = i3, k = 9;
       while (--k) c = (c & 1 && -306674912) ^ c >>> 1;
-      t[i2] = c;
+      t[i3] = c;
     }
     return t;
   })();
@@ -11772,7 +11772,7 @@
     return {
       p: function(d) {
         var cr = c;
-        for (var i2 = 0; i2 < d.length; ++i2) cr = crct[cr & 255 ^ d[i2]] ^ cr >>> 8;
+        for (var i3 = 0; i3 < d.length; ++i3) cr = crct[cr & 255 ^ d[i3]] ^ cr >>> 8;
         c = cr;
       },
       d: function() {
@@ -11836,23 +11836,23 @@
   } catch (e) {
   }
   var dutf8 = function(d) {
-    for (var r = "", i2 = 0; ; ) {
-      var c = d[i2++];
+    for (var r = "", i3 = 0; ; ) {
+      var c = d[i3++];
       var eb = (c > 127) + (c > 223) + (c > 239);
-      if (i2 + eb > d.length) return {
+      if (i3 + eb > d.length) return {
         s: r,
-        r: slc(d, i2 - 1)
+        r: slc(d, i3 - 1)
       };
       if (!eb) r += String.fromCharCode(c);
-      else if (eb == 3) c = ((c & 15) << 18 | (d[i2++] & 63) << 12 | (d[i2++] & 63) << 6 | d[i2++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
-      else if (eb & 1) r += String.fromCharCode((c & 31) << 6 | d[i2++] & 63);
-      else r += String.fromCharCode((c & 15) << 12 | (d[i2++] & 63) << 6 | d[i2++] & 63);
+      else if (eb == 3) c = ((c & 15) << 18 | (d[i3++] & 63) << 12 | (d[i3++] & 63) << 6 | d[i3++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
+      else if (eb & 1) r += String.fromCharCode((c & 31) << 6 | d[i3++] & 63);
+      else r += String.fromCharCode((c & 15) << 12 | (d[i3++] & 63) << 6 | d[i3++] & 63);
     }
   };
   function strToU8(str, latin1) {
     if (latin1) {
       var ar_1 = new u8(str.length);
-      for (var i2 = 0; i2 < str.length; ++i2) ar_1[i2] = str.charCodeAt(i2);
+      for (var i3 = 0; i3 < str.length; ++i3) ar_1[i3] = str.charCodeAt(i3);
       return ar_1;
     }
     if (te) return te.encode(str);
@@ -11862,16 +11862,16 @@
     var w = function(v) {
       ar[ai++] = v;
     };
-    for (var i2 = 0; i2 < l; ++i2) {
+    for (var i3 = 0; i3 < l; ++i3) {
       if (ai + 5 > ar.length) {
-        var n = new u8(ai + 8 + (l - i2 << 1));
+        var n = new u8(ai + 8 + (l - i3 << 1));
         n.set(ar);
         ar = n;
       }
-      var c = str.charCodeAt(i2);
+      var c = str.charCodeAt(i3);
       if (c < 128 || latin1) w(c);
       else if (c < 2048) w(192 | c >> 6), w(128 | c & 63);
-      else if (c > 55295 && c < 57344) c = 65536 + (c & 1047552) | str.charCodeAt(++i2) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
+      else if (c > 55295 && c < 57344) c = 65536 + (c & 1047552) | str.charCodeAt(++i3) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
       else w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
     }
     return slc(ar, 0, ai);
@@ -11879,11 +11879,11 @@
   function strFromU8(dat, latin1) {
     if (latin1) {
       var r = "";
-      for (var i2 = 0; i2 < dat.length; i2 += 16384) r += String.fromCharCode.apply(null, dat.subarray(i2, i2 + 16384));
+      for (var i3 = 0; i3 < dat.length; i3 += 16384) r += String.fromCharCode.apply(null, dat.subarray(i3, i3 + 16384));
       return r;
     } else if (td) return td.decode(dat);
     else {
-      var _a2 = dutf8(dat), s = _a2.s, r = _a2.r;
+      var _a3 = dutf8(dat), s = _a3.s, r = _a3.r;
       if (r.length) err(8);
       return s;
     }
@@ -11893,7 +11893,7 @@
   };
   var zh = function(d, b, z) {
     var fnl = b2(d, b + 28), efl = b2(d, b + 30), fn = strFromU8(d.subarray(b + 46, b + 46 + fnl), !(b2(d, b + 8) & 2048)), es = b + 46 + fnl;
-    var _a2 = z64hs(d, es, efl, z, b4(d, b + 20), b4(d, b + 24), b4(d, b + 42)), sc = _a2[0], su = _a2[1], off = _a2[2];
+    var _a3 = z64hs(d, es, efl, z, b4(d, b + 20), b4(d, b + 24), b4(d, b + 42)), sc = _a3[0], su = _a3[1], off = _a3[2];
     return [
       b2(d, b + 10),
       sc,
@@ -11932,7 +11932,7 @@
     return le;
   };
   var wzh = function(d, b, f, fn, u, c, ce, co) {
-    var fl2 = fn.length, ex = f.extra, col = co && co.length;
+    var fl3 = fn.length, ex = f.extra, col = co && co.length;
     var exl = exfl(ex);
     wbytes(d, b, ce != null ? 33639248 : 67324752), b += 4;
     if (ce != null) d[b++] = 20, d[b++] = f.os;
@@ -11947,7 +11947,7 @@
       wbytes(d, b + 4, c < 0 ? -c - 2 : c);
       wbytes(d, b + 8, f.size);
     }
-    wbytes(d, b + 12, fl2);
+    wbytes(d, b + 12, fl3);
     wbytes(d, b + 14, exl), b += 16;
     if (ce != null) {
       wbytes(d, b, col);
@@ -11955,7 +11955,7 @@
       wbytes(d, b + 10, ce), b += 14;
     }
     d.set(fn, b);
-    b += fl2;
+    b += fl3;
     if (exl) for (var k in ex) {
       var exf = ex[k], l = exf.length;
       wbytes(d, b, +k);
@@ -11980,7 +11980,7 @@
     var o = 0;
     var tot = 0;
     for (var fn in r) {
-      var _a2 = r[fn], file = _a2[0], p = _a2[1];
+      var _a3 = r[fn], file = _a3[0], p = _a3[1];
       var compression = p.level == 0 ? 0 : 8;
       var f = strToU8(fn), s = f.length;
       var com = p.comment, m = com && strToU8(com), ms = m && m.length;
@@ -12003,8 +12003,8 @@
       tot += 76 + 2 * (s + exl) + (ms || 0) + l;
     }
     var out = new u8(tot + 22), oe = o, cdl = tot - o;
-    for (var i2 = 0; i2 < files.length; ++i2) {
-      var f = files[i2];
+    for (var i3 = 0; i3 < files.length; ++i3) {
+      var f = files[i3];
       wzh(out, f.o, f, f.f, f.u, f.c.length);
       var badd = 30 + f.f.length + exfl(f.extra);
       out.set(f.c, f.o + badd);
@@ -12030,8 +12030,8 @@
       }
     }
     var fltr = opts && opts.filter;
-    for (var i2 = 0; i2 < c; ++i2) {
-      var _a2 = zh(data, o, z), c_2 = _a2[0], sc = _a2[1], su = _a2[2], fn = _a2[3], no = _a2[4], off = _a2[5], b = slzh(data, off);
+    for (var i3 = 0; i3 < c; ++i3) {
+      var _a3 = zh(data, o, z), c_2 = _a3[0], sc = _a3[1], su = _a3[2], fn = _a3[3], no = _a3[4], off = _a3[5], b = slzh(data, off);
       o = no;
       if (!fltr || fltr({
         name: fn,
@@ -12446,7 +12446,7 @@
     if (guid.length !== guidSize) throw new Error(`Error: Cannot extract GUID from font filename: ${fontKey}`);
     const hexNumbers = guid.replace(/(..)/g, "$1 ").trim().split(" ").map((hexString) => parseInt(hexString, 16));
     hexNumbers.reverse();
-    const obfuscatedBytes = buf.slice(obfuscatedStartOffset, obfuscatedEndOffset).map((byte, i2) => byte ^ hexNumbers[i2 % hexNumbers.length]);
+    const obfuscatedBytes = buf.slice(obfuscatedStartOffset, obfuscatedEndOffset).map((byte, i3) => byte ^ hexNumbers[i3 % hexNumbers.length]);
     const out = new Uint8Array(obfuscatedStartOffset + obfuscatedBytes.length + Math.max(0, buf.length - obfuscatedEndOffset));
     out.set(buf.slice(0, obfuscatedStartOffset));
     out.set(obfuscatedBytes, obfuscatedStartOffset);
@@ -12555,7 +12555,7 @@
     * @returns XML string with placeholders replaced by relationship IDs
     */
     replace(xmlData, images, offset) {
-      return replacePlaceholders(xmlData, new Map(images.map((image, i2) => [image.key, (offset + i2).toString()])));
+      return replacePlaceholders(xmlData, new Map(images.map((image, i3) => [image.key, (offset + i3).toString()])));
     }
     /**
     * Finds the images referenced in the XML content.
@@ -12667,7 +12667,7 @@
         ...overrides.map(({ path, data }) => [path, data]),
         ...file.Macros === void 0 ? [] : [["word/vbaProject.bin", file.Macros.project]],
         ...file.Media.Array.map((data) => [`word/media/${data.fileName}`, data.data]),
-        ...file.FontTable.files.map(({ data: buffer, fontKey }, i2) => [`word/fonts/font${i2 + 1}.odttf`, obfuscate(buffer, fontKey)])
+        ...file.FontTable.files.map(({ data: buffer, fontKey }, i3) => [`word/fonts/font${i3 + 1}.odttf`, obfuscate(buffer, fontKey)])
       ]);
     }
     xmlifyFile(file, prettify) {
@@ -12732,8 +12732,8 @@
         Relationships: {
           data: (() => {
             const relationships = Relationships.copy(file.Document.Relationships);
-            documentMediaDatas.forEach((mediaData, i2) => {
-              relationships.addRelationship(documentRelationshipCount + i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
+            documentMediaDatas.forEach((mediaData, i3) => {
+              relationships.addRelationship(documentRelationshipCount + i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
             });
             relationships.addRelationship(relationships.RelationshipCount + 1, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable", "fontTable.xml");
             return stringifyXmlable(this.formatter.format(relationships, {
@@ -12807,8 +12807,8 @@
           });
           const mediaDatas = this.imageReplacer.getMediaData(xmlData, file.Media);
           const relationships = Relationships.copy(headerWrapper.Relationships);
-          mediaDatas.forEach((mediaData, i2) => {
-            relationships.addRelationship(i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
+          mediaDatas.forEach((mediaData, i3) => {
+            relationships.addRelationship(i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
           });
           return {
             data: stringifyXmlable(this.formatter.format(relationships, {
@@ -12833,8 +12833,8 @@
           });
           const mediaDatas = this.imageReplacer.getMediaData(xmlData, file.Media);
           const relationships = Relationships.copy(footerWrapper.Relationships);
-          mediaDatas.forEach((mediaData, i2) => {
-            relationships.addRelationship(i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
+          mediaDatas.forEach((mediaData, i3) => {
+            relationships.addRelationship(i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
           });
           return {
             data: stringifyXmlable(this.formatter.format(relationships, {
@@ -12918,8 +12918,8 @@
         FootNotesRelationships: {
           data: (() => {
             const relationships = Relationships.copy(file.FootNotes.Relationships);
-            footnoteMediaDatas.forEach((mediaData, i2) => {
-              relationships.addRelationship(footnoteRelationshipCount + i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
+            footnoteMediaDatas.forEach((mediaData, i3) => {
+              relationships.addRelationship(footnoteRelationshipCount + i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
             });
             return stringifyXmlable(this.formatter.format(relationships, {
               viewWrapper: file.FootNotes,
@@ -12942,8 +12942,8 @@
         EndnotesRelationships: {
           data: (() => {
             const relationships = Relationships.copy(file.Endnotes.Relationships);
-            endnoteMediaDatas.forEach((mediaData, i2) => {
-              relationships.addRelationship(endnoteRelationshipCount + i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
+            endnoteMediaDatas.forEach((mediaData, i3) => {
+              relationships.addRelationship(endnoteRelationshipCount + i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
             });
             return stringifyXmlable(this.formatter.format(relationships, {
               viewWrapper: file.Endnotes,
@@ -12981,8 +12981,8 @@
         CommentsRelationships: {
           data: (() => {
             const relationships = Relationships.copy(file.Comments.Relationships);
-            commentMediaDatas.forEach((mediaData, i2) => {
-              relationships.addRelationship(commentRelationshipCount + i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
+            commentMediaDatas.forEach((mediaData, i3) => {
+              relationships.addRelationship(commentRelationshipCount + i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${mediaData.fileName}`);
             });
             return stringifyXmlable(this.formatter.format(relationships, {
               viewWrapper: {
@@ -13170,12 +13170,12 @@
     }
   };
   var import_events = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
-    var R = typeof Reflect === "object" ? Reflect : null;
-    var ReflectApply = R && typeof R.apply === "function" ? R.apply : function ReflectApply2(target, receiver, args) {
+    var R2 = typeof Reflect === "object" ? Reflect : null;
+    var ReflectApply = R2 && typeof R2.apply === "function" ? R2.apply : function ReflectApply2(target, receiver, args) {
       return Function.prototype.apply.call(target, receiver, args);
     };
     var ReflectOwnKeys;
-    if (R && typeof R.ownKeys === "function") ReflectOwnKeys = R.ownKeys;
+    if (R2 && typeof R2.ownKeys === "function") ReflectOwnKeys = R2.ownKeys;
     else if (Object.getOwnPropertySymbols) ReflectOwnKeys = function ReflectOwnKeys2(target) {
       return Object.getOwnPropertyNames(target).concat(Object.getOwnPropertySymbols(target));
     };
@@ -13232,7 +13232,7 @@
     };
     EventEmitter.prototype.emit = function emit(type) {
       var args = [];
-      for (var i2 = 1; i2 < arguments.length; i2++) args.push(arguments[i2]);
+      for (var i3 = 1; i3 < arguments.length; i3++) args.push(arguments[i3]);
       var doError = type === "error";
       var events = this._events;
       if (events !== void 0) doError = doError && events.error === void 0;
@@ -13241,9 +13241,9 @@
         var er;
         if (args.length > 0) er = args[0];
         if (er instanceof Error) throw er;
-        var err2 = /* @__PURE__ */ new Error("Unhandled error." + (er ? " (" + er.message + ")" : ""));
-        err2.context = er;
-        throw err2;
+        var err3 = /* @__PURE__ */ new Error("Unhandled error." + (er ? " (" + er.message + ")" : ""));
+        err3.context = er;
+        throw err3;
       }
       var handler = events[type];
       if (handler === void 0) return false;
@@ -13251,7 +13251,7 @@
       else {
         var len = handler.length;
         var listeners = arrayClone(handler, len);
-        for (var i2 = 0; i2 < len; ++i2) ReflectApply(listeners[i2], this, args);
+        for (var i3 = 0; i3 < len; ++i3) ReflectApply(listeners[i3], this, args);
       }
       return true;
     };
@@ -13330,7 +13330,7 @@
       return this;
     };
     EventEmitter.prototype.removeListener = function removeListener(type, listener) {
-      var list, events, position, i2, originalListener;
+      var list, events, position, i3, originalListener;
       checkListener(listener);
       events = this._events;
       if (events === void 0) return this;
@@ -13344,9 +13344,9 @@
         }
       } else if (typeof list !== "function") {
         position = -1;
-        for (i2 = list.length - 1; i2 >= 0; i2--) if (list[i2] === listener || list[i2].listener === listener) {
-          originalListener = list[i2].listener;
-          position = i2;
+        for (i3 = list.length - 1; i3 >= 0; i3--) if (list[i3] === listener || list[i3].listener === listener) {
+          originalListener = list[i3].listener;
+          position = i3;
           break;
         }
         if (position < 0) return this;
@@ -13359,7 +13359,7 @@
     };
     EventEmitter.prototype.off = EventEmitter.prototype.removeListener;
     EventEmitter.prototype.removeAllListeners = function removeAllListeners(type) {
-      var listeners, events = this._events, i2;
+      var listeners, events = this._events, i3;
       if (events === void 0) return this;
       if (events.removeListener === void 0) {
         if (arguments.length === 0) {
@@ -13374,8 +13374,8 @@
       if (arguments.length === 0) {
         var keys = Object.keys(events);
         var key;
-        for (i2 = 0; i2 < keys.length; ++i2) {
-          key = keys[i2];
+        for (i3 = 0; i3 < keys.length; ++i3) {
+          key = keys[i3];
           if (key === "removeListener") continue;
           this.removeAllListeners(key);
         }
@@ -13386,7 +13386,7 @@
       }
       listeners = events[type];
       if (typeof listeners === "function") this.removeListener(type, listeners);
-      else if (listeners !== void 0) for (i2 = listeners.length - 1; i2 >= 0; i2--) this.removeListener(type, listeners[i2]);
+      else if (listeners !== void 0) for (i3 = listeners.length - 1; i3 >= 0; i3--) this.removeListener(type, listeners[i3]);
       return this;
     };
     function _listeners(target, type, unwrap) {
@@ -13422,7 +13422,7 @@
     };
     function arrayClone(arr, n) {
       var copy = new Array(n);
-      for (var i2 = 0; i2 < n; ++i2) copy[i2] = arr[i2];
+      for (var i3 = 0; i3 < n; ++i3) copy[i3] = arr[i3];
       return copy;
     }
     function spliceOne(list, index) {
@@ -13431,14 +13431,14 @@
     }
     function unwrapListeners(arr) {
       var ret = new Array(arr.length);
-      for (var i2 = 0; i2 < ret.length; ++i2) ret[i2] = arr[i2].listener || arr[i2];
+      for (var i3 = 0; i3 < ret.length; ++i3) ret[i3] = arr[i3].listener || arr[i3];
       return ret;
     }
     function once(emitter, name) {
       return new Promise(function(resolve, reject) {
-        function errorListener(err2) {
+        function errorListener(err3) {
           emitter.removeListener(name, resolver);
-          reject(err2);
+          reject(err3);
         }
         function resolver() {
           if (typeof emitter.removeListener === "function") emitter.removeListener("error", errorListener);
@@ -13517,12 +13517,12 @@
   };
   function asyncGeneratorStep(n, t, e, r, o, a, c) {
     try {
-      var i2 = n[a](c), u = i2.value;
+      var i3 = n[a](c), u = i3.value;
     } catch (n2) {
       e(n2);
       return;
     }
-    i2.done ? t(u) : Promise.resolve(u).then(r, o);
+    i3.done ? t(u) : Promise.resolve(u).then(r, o);
   }
   function _asyncToGenerator(n) {
     return function() {
@@ -14551,13 +14551,13 @@
   ]);
   var runsIn = (element, path) => {
     var _element$elements;
-    return ((_element$elements = element.elements) !== null && _element$elements !== void 0 ? _element$elements : []).flatMap((child2, i2) => {
+    return ((_element$elements = element.elements) !== null && _element$elements !== void 0 ? _element$elements : []).flatMap((child2, i3) => {
       var _child$name;
       if (child2.name === "w:r") return [{
         element: child2,
-        path: [...path, i2]
+        path: [...path, i3]
       }];
-      return RUN_CONTAINERS.has((_child$name = child2.name) !== null && _child$name !== void 0 ? _child$name : "") ? runsIn(child2, [...path, i2]) : [];
+      return RUN_CONTAINERS.has((_child$name = child2.name) !== null && _child$name !== void 0 ? _child$name : "") ? runsIn(child2, [...path, i3]) : [];
     });
   };
   var elementAtPath = (element, path) => path.reduce((parent, index) => parent.elements[index], element);
@@ -14591,7 +14591,7 @@
       end: currentRunStringIndex
     };
     let currentTextStringIndex = currentRunStringIndex;
-    const parts = node.elements.map((element, i2) => {
+    const parts = node.elements.map((element, i3) => {
       var _element$elements$0$t, _element$elements$0$t2;
       if (element.name !== "w:t" || !element.elements || element.elements.length === 0) return;
       const partText = (_element$elements$0$t = (_element$elements$0$t2 = element.elements[0].text) === null || _element$elements$0$t2 === void 0 ? void 0 : _element$elements$0$t2.toString()) !== null && _element$elements$0$t !== void 0 ? _element$elements$0$t : "";
@@ -14599,7 +14599,7 @@
       currentTextStringIndex += partText.length;
       return {
         text: partText,
-        index: i2,
+        index: i3,
         start,
         end: start + partText.length - 1
       };
@@ -14631,13 +14631,13 @@
   var splitRunElement = (runElement, token) => {
     var _runElement$elements$, _runElement$elements;
     let splitIndex = -1;
-    const splitElements = (_runElement$elements$ = (_runElement$elements = runElement.elements) === null || _runElement$elements === void 0 ? void 0 : _runElement$elements.map((e, i2) => {
+    const splitElements = (_runElement$elements$ = (_runElement$elements = runElement.elements) === null || _runElement$elements === void 0 ? void 0 : _runElement$elements.map((e, i3) => {
       if (splitIndex !== -1) return e;
       if (e.type === "element" && e.name === "w:t") {
         var _e$elements$0$text, _e$elements;
         const splitText = ((_e$elements$0$text = (_e$elements = e.elements) === null || _e$elements === void 0 || (_e$elements = _e$elements[0]) === null || _e$elements === void 0 ? void 0 : _e$elements.text) !== null && _e$elements$0$text !== void 0 ? _e$elements$0$text : "").split(token);
         const newElements = splitText.map((t) => _objectSpread2(_objectSpread2(_objectSpread2({}, e), patchSpaceAttribute(e)), {}, { elements: createTextElementContents(t) }));
-        if (splitText.length > 1) splitIndex = i2;
+        if (splitText.length > 1) splitIndex = i3;
         return newElements;
       } else return e;
     }).flat()) !== null && _runElement$elements$ !== void 0 ? _runElement$elements$ : [];
@@ -14690,9 +14690,9 @@
   };
   var elementsToWrapper = (wrapper) => {
     var _wrapper$element$elem, _wrapper$element$elem2;
-    return (_wrapper$element$elem = (_wrapper$element$elem2 = wrapper.element.elements) === null || _wrapper$element$elem2 === void 0 ? void 0 : _wrapper$element$elem2.map((e, i2) => ({
+    return (_wrapper$element$elem = (_wrapper$element$elem2 = wrapper.element.elements) === null || _wrapper$element$elem2 === void 0 ? void 0 : _wrapper$element$elem2.map((e, i3) => ({
       element: e,
-      index: i2,
+      index: i3,
       parent: wrapper
     }))) !== null && _wrapper$element$elem !== void 0 ? _wrapper$element$elem : [];
   };
@@ -14852,8 +14852,8 @@
       const isLifted = (element) => !!(cantHold === null || cantHold === void 0 ? void 0 : cantHold.has(element.name));
       if (!((_container$elements = container.elements) === null || _container$elements === void 0 ? void 0 : _container$elements.some(isLifted))) continue;
       const { elements } = container;
-      const starts = elements.flatMap((element, i2) => i2 === 0 || isLifted(element) || isLifted(elements[i2 - 1]) ? [i2] : []);
-      const stretches = starts.map((start, i2) => elements.slice(start, starts[i2 + 1]));
+      const starts = elements.flatMap((element, i3) => i3 === 0 || isLifted(element) || isLifted(elements[i3 - 1]) ? [i3] : []);
+      const stretches = starts.map((start, i3) => elements.slice(start, starts[i3 + 1]));
       const isTrackedChange = cantHold === NOT_IN_TRACKED_CHANGES;
       let isFirstCopy = true;
       const pieces = stretches.map((stretch) => {
@@ -14948,12 +14948,12 @@
     const id = Number((_element$attributes = element.attributes) === null || _element$attributes === void 0 ? void 0 : _element$attributes["w:id"]);
     return ((_element$elements2 = element.elements) !== null && _element$elements2 !== void 0 ? _element$elements2 : []).reduce((highest, child2) => Math.max(highest, highestIdIn(child2)), Number.isInteger(id) ? id : 0);
   };
-  var isInsideElementAtPath = (path, ancestorPath) => path.length > ancestorPath.length && ancestorPath.every((index, i2) => path[i2] === index);
+  var isInsideElementAtPath = (path, ancestorPath) => path.length > ancestorPath.length && ancestorPath.every((index, i3) => path[i3] === index);
   var withoutNestedParagraphs = (paragraphs) => paragraphs.filter((paragraph) => !paragraphs.some((other) => isInsideElementAtPath(paragraph.pathToParagraph, other.pathToParagraph)));
   var goToElementFromPath = (json2, path) => {
     let element = json2;
-    for (let i2 = 1; i2 < path.length; i2++) {
-      const index = path[i2];
+    for (let i3 = 1; i3 < path.length; i3++) {
+      const index = path[i3];
       element = element.elements[index];
     }
     return element;
@@ -15098,8 +15098,8 @@
     let element = json2;
     let row;
     let table;
-    for (let i2 = 1; i2 < pathToParagraph.length; i2++) {
-      const child2 = element.elements[pathToParagraph[i2]];
+    for (let i3 = 1; i3 < pathToParagraph.length; i3++) {
+      const child2 = element.elements[pathToParagraph[i3]];
       if (child2.name === "w:tbl") table = {
         element: child2,
         parent: element
@@ -15108,13 +15108,13 @@
         parent: element,
         table,
         row: child2,
-        path: pathToParagraph.slice(0, i2 + 1)
+        path: pathToParagraph.slice(0, i3 + 1)
       };
       element = child2;
     }
     return row;
   };
-  var isInside = (path, ancestorPath) => path.length > ancestorPath.length && ancestorPath.every((index, i2) => path[i2] === index);
+  var isInside = (path, ancestorPath) => path.length > ancestorPath.length && ancestorPath.every((index, i3) => path[i3] === index);
   var hasRows = (table) => {
     var _table$elements;
     return ((_table$elements = table.elements) !== null && _table$elements !== void 0 ? _table$elements : []).some((e) => e.name === "w:tr" || e.name !== "w:tblPr" && e.name !== "w:tblGrid" && hasRows(e));
@@ -15231,7 +15231,7 @@
   ]);
   var compareByteArrays = (a, b) => {
     if (a.length !== b.length) return false;
-    for (let i2 = 0; i2 < a.length; i2++) if (a[i2] !== b[i2]) return false;
+    for (let i3 = 0; i3 < a.length; i3++) if (a[i3] !== b[i3]) return false;
     return true;
   };
   var patchDocument = (function() {
@@ -15275,9 +15275,9 @@
           continue;
         }
         const json2 = toJson(decodeUtf8(binaryValue));
-        const root = (_json$elements = json2.elements) === null || _json$elements === void 0 ? void 0 : _json$elements.find((i2) => {
+        const root = (_json$elements = json2.elements) === null || _json$elements === void 0 ? void 0 : _json$elements.find((i3) => {
           var _i$name;
-          return PATCHED_PART_ROOTS.has((_i$name = i2.name) !== null && _i$name !== void 0 ? _i$name : "");
+          return PATCHED_PART_ROOTS.has((_i$name = i3.name) !== null && _i$name !== void 0 ? _i$name : "");
         });
         if (root && root.attributes) {
           for (const ns of [
@@ -15435,9 +15435,9 @@
         const index = getNextRelationshipIndex(relationshipsJson);
         const newJson = imageReplacer.replace(JSON.stringify(map.get(key)), mediaDatas, index);
         map.set(key, JSON.parse(newJson));
-        for (let i2 = 0; i2 < mediaDatas.length; i2++) {
-          const { fileName } = mediaDatas[i2];
-          appendRelationship(relationshipsJson, index + i2, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${fileName}`);
+        for (let i3 = 0; i3 < mediaDatas.length; i3++) {
+          const { fileName } = mediaDatas[i3];
+          appendRelationship(relationshipsJson, index + i3, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", `media/${fileName}`);
         }
       }
       for (const { key, id, type, target, targetMode } of relationshipAdditions) {
@@ -15567,7 +15567,7 @@
   }
   function testoDurata(anni) {
     const a = Math.abs(anni);
-    const tondo = (x2) => numero(+x2.toPrecision(x2 >= 100 ? 3 : 2));
+    const tondo = (x3) => numero(+x3.toPrecision(x3 >= 100 ? 3 : 2));
     if (a >= 1e9) return `${tondo(a / 1e9)} miliardi di anni`;
     if (a >= 1e6) return `${tondo(a / 1e6)} milioni di anni`;
     if (a >= 1.5) return `${tondo(a)} anni`;
@@ -15585,8 +15585,8 @@
   var chiave = (lingua, id) => `${lingua}:${id}`;
   async function pulisciVersioniVecchie() {
     const da = [];
-    for (let i2 = 0; i2 < localStorage.length; i2++) {
-      const k = localStorage.key(i2);
+    for (let i3 = 0; i3 < localStorage.length; i3++) {
+      const k = localStorage.key(i3);
       if (k.startsWith("media:")) da.push(k);
     }
     da.forEach((k) => localStorage.removeItem(k));
@@ -15764,7 +15764,7 @@
       return void 0;
     }
   }
-  async function scaricaMedia(id, titoloWiki, categoria, lingua, nomeEvento, testo = "") {
+  async function scaricaMedia(id, titoloWiki, categoria2, lingua, nomeEvento, testo = "") {
     const salvato = await contenutoSalvato(id, titoloWiki, lingua);
     if (salvato) return salvato;
     const m = { audio: [], video: [], collegamenti: [], scaricatoIl: Date.now(), richiesta: titoloWiki ?? "" };
@@ -15797,12 +15797,12 @@
     }
     const umano = valori(entita, "P31").includes("Q5");
     const immagineWD = valori(entita, "P18")[0];
-    if (immagineWD && (categoria === "arte" || !m.immagine)) m.immagine = { url: filePath(immagineWD, 900), grande: filePath(immagineWD) };
+    if (immagineWD && (categoria2 === "arte" || !m.immagine)) m.immagine = { url: filePath(immagineWD, 900), grande: filePath(immagineWD) };
     const nomeRicerca = m.pagina?.titolo ?? nomeEvento;
-    if (!umano && categoria === "letteratura") {
+    if (!umano && categoria2 === "letteratura") {
       m.collegamenti.push(...await testiLetterari(entita, nomeEvento));
     }
-    if (!umano && categoria === "musica") {
+    if (!umano && categoria2 === "musica") {
       try {
         m.audio = await verificaFile(valori(entita, "P51").slice(0, 4), "audio");
       } catch {
@@ -15821,7 +15821,7 @@
         m.collegamenti.push({ tipo: "ricerca", titolo: "Cerca un ascolto su YouTube", url: `https://www.youtube.com/results?search_query=${encodeURIComponent(nomeRicerca)}` });
       }
     }
-    if (!umano && categoria === "cinema") {
+    if (!umano && categoria2 === "cinema") {
       try {
         m.video = (await verificaFile(valori(entita, "P10").slice(0, 2), "video")).slice(0, 1);
       } catch {
@@ -15907,7 +15907,7 @@
   }
   function base64(b) {
     let s = "";
-    for (let i2 = 0; i2 < b.length; i2 += 32768) s += String.fromCharCode(...b.subarray(i2, i2 + 32768));
+    for (let i3 = 0; i3 < b.length; i3 += 32768) s += String.fromCharCode(...b.subarray(i3, i3 + 32768));
     return btoa(s);
   }
   async function caricaImmagine(url) {
@@ -15937,15 +15937,15 @@
     let prossimo = 0;
     const lavora = async () => {
       while (prossimo < v.length && !fermo()) {
-        const i2 = prossimo++;
-        await f(v[i2], i2);
+        const i3 = prossimo++;
+        await f(v[i3], i3);
       }
     };
     await Promise.all(Array.from({ length: Math.min(n, v.length) }, lavora));
   }
   var esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   function inHtml(d) {
-    const riga = (p) => p.map((x2) => x2.url ? `<a href="${esc(x2.url)}">${esc(x2.t)}</a>` : x2.interno ? `<a href="#${x2.interno}">${esc(x2.t)}</a>` : esc(x2.t)).join("");
+    const riga = (p) => p.map((x3) => x3.url ? `<a href="${esc(x3.url)}">${esc(x3.t)}</a>` : x3.interno ? `<a href="#${x3.interno}">${esc(x3.t)}</a>` : esc(x3.t)).join("");
     const cat = (c) => `<span class="cat" style="color:${CATEGORIE[c].colore}">${esc(CATEGORIE[c].nome)}</span>`;
     let corpo2 = "";
     for (const s of d.sezioni) {
@@ -15998,7 +15998,7 @@ ${corpo2}
       link: url,
       children: [new TextRun({ text: t, color: "557785", size, font: size ? SANS : void 0 })]
     });
-    const riga = (p) => p.map((x2) => x2.url ? link(x2.t, x2.url) : x2.interno ? new InternalHyperlink({ anchor: x2.interno, children: [new TextRun({ text: x2.t, color: "557785" })] }) : new TextRun(x2.t));
+    const riga = (p) => p.map((x3) => x3.url ? link(x3.t, x3.url) : x3.interno ? new InternalHyperlink({ anchor: x3.interno, children: [new TextRun({ text: x3.t, color: "557785" })] }) : new TextRun(x3.t));
     const figli = [
       new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun(d.titolo)] })
     ];
@@ -16045,7 +16045,7 @@ ${corpo2}
         if (v.estratto) figli.push(new Paragraph({ style: "Estratto", children: [new TextRun(v.estratto.testo + " "), link("Wikipedia", v.estratto.url)] }));
         if (v.link.length) figli.push(new Paragraph({
           style: "Link",
-          children: v.link.flatMap((l, i2) => [...i2 ? [new TextRun({ text: "  \xB7  ", font: SANS, size: 17 })] : [], link(l.titolo, l.url, 17)])
+          children: v.link.flatMap((l, i3) => [...i3 ? [new TextRun({ text: "  \xB7  ", font: SANS, size: 17 })] : [], link(l.titolo, l.url, 17)])
         }));
       }
     }
@@ -16193,7 +16193,7 @@ ${corpo2}
       conteggio.textContent = r.errore ?? (r.eventi.length === 1 ? "1 evento" : `${r.eventi.length} eventi`);
       btnEsporta.disabled = !!r.errore || !r.eventi.length;
     }
-    velo2.querySelectorAll('input[name="esp-periodo"]').forEach((x2) => x2.addEventListener("change", aggiorna));
+    velo2.querySelectorAll('input[name="esp-periodo"]').forEach((x3) => x3.addEventListener("change", aggiorna));
     scelta.addEventListener("change", () => {
       imposta("esp-periodo", "periodo");
       aggiorna();
@@ -16229,7 +16229,7 @@ ${corpo2}
     ];
     for (const [nome, k, conv] of radio) {
       imposta(nome, String(pref[k]));
-      velo2.querySelectorAll(`input[name="${nome}"]`).forEach((x2) => x2.addEventListener("change", () => {
+      velo2.querySelectorAll(`input[name="${nome}"]`).forEach((x3) => x3.addEventListener("change", () => {
         pref[k] = conv(valore(nome));
         salvaPref();
         aggiorna();
@@ -16284,7 +16284,7 @@ ${corpo2}
     async function prepara() {
       const r = scelti();
       const eventi = [...r.eventi].sort((a, b) => a.t - b.t);
-      const ancore = new Map(eventi.map((e, i2) => [e.id, `ev${i2 + 1}`]));
+      const ancore = new Map(eventi.map((e, i3) => [e.id, `ev${i3 + 1}`]));
       const titoli = new Map(dip.eventi().map((e) => [e.id, e.titolo]));
       const compatto = pref.contenuto === "elenco";
       const lingua = dip.lingua();
@@ -16300,8 +16300,8 @@ ${corpo2}
       }));
       if (!compatto) {
         let fatti = 0;
-        await aGruppi(eventi, pref.scarica ? 4 : 8, async (e, i2) => {
-          const v = voci[i2];
+        await aGruppi(eventi, pref.scarica ? 4 : 8, async (e, i3) => {
+          const v = voci[i3];
           let m;
           if (serveMedia || pref.collegamenti) {
             m = await contenutoSalvato(e.id, e.wiki, lingua);
@@ -16332,12 +16332,12 @@ ${corpo2}
       } else {
         const raggruppa = (f) => {
           const m = /* @__PURE__ */ new Map();
-          eventi.forEach((e, i2) => {
+          eventi.forEach((e, i3) => {
             const g = f(Math.max(e.t, r.t0));
             if (!m.has(g.chiave)) m.set(g.chiave, { titolo: g.nome, voci: [] });
-            m.get(g.chiave).voci.push(voci[i2]);
+            m.get(g.chiave).voci.push(voci[i3]);
           });
-          return [...m.entries()].sort((a, b) => a[0] - b[0]).map((x2) => x2[1]);
+          return [...m.entries()].sort((a, b) => a[0] - b[0]).map((x3) => x3[1]);
         };
         sezioni = raggruppa(epoca);
         if (sezioni.length === 1 && voci.length > 15 && Math.max(eventi[0].t, r.t0) >= 1) sezioni = raggruppa(decennio);
@@ -16388,8 +16388,8 @@ ${corpo2}
         }
         inCorso = false;
         velo2.hidden = true;
-      } catch (err2) {
-        stato("Non \xE8 stato possibile esportare: " + (err2 instanceof Error ? err2.message : String(err2)));
+      } catch (err3) {
+        stato("Non \xE8 stato possibile esportare: " + (err3 instanceof Error ? err3.message : String(err3)));
       } finally {
         inCorso = false;
         fermo = false;
@@ -16427,12 +16427,12 @@ ${corpo2}
   function inBase64(b) {
     const u = new Uint8Array(b);
     let s = "";
-    for (let i2 = 0; i2 < u.length; i2 += 32768) s += String.fromCharCode(...u.subarray(i2, i2 + 32768));
+    for (let i3 = 0; i3 < u.length; i3 += 32768) s += String.fromCharCode(...u.subarray(i3, i3 + 32768));
     return btoa(s);
   }
   function daBase64(s) {
     const t = atob(s), u = new Uint8Array(t.length);
-    for (let i2 = 0; i2 < t.length; i2++) u[i2] = t.charCodeAt(i2);
+    for (let i3 = 0; i3 < t.length; i3++) u[i3] = t.charCodeAt(i3);
     return u;
   }
   async function creaBackup(conContenuti) {
@@ -16477,8 +16477,8 @@ ${corpo2}
     await scriviMolti("eventi", eventi.map((e) => ({ chiave: e.id, valore: e })));
     const cache = (f.cache ?? []).filter((c) => typeof c.chiave === "string" && typeof c.json === "string");
     await scriviMolti("cache", cache.map((c) => ({ chiave: c.chiave, valore: { versione: c.versione, json: c.json } })));
-    const immagini = (f.immagini ?? []).filter((i2) => typeof i2.url === "string" && typeof i2.dati === "string");
-    await scriviMolti("immagini", immagini.map((i2) => ({ chiave: i2.url, valore: new Blob([daBase64(i2.dati)], { type: i2.tipo || "image/jpeg" }) })));
+    const immagini = (f.immagini ?? []).filter((i3) => typeof i3.url === "string" && typeof i3.dati === "string");
+    await scriviMolti("immagini", immagini.map((i3) => ({ chiave: i3.url, valore: new Blob([daBase64(i3.dati)], { type: i3.tipo || "image/jpeg" }) })));
     const imp = f.impostazioni;
     if (imp?.impostazioni && !localStorage.getItem("impostazioni")) localStorage.setItem("impostazioni", JSON.stringify(imp.impostazioni));
     if (imp?.esportazione && !localStorage.getItem("esportazione")) localStorage.setItem("esportazione", JSON.stringify(imp.esportazione));
@@ -16503,7 +16503,7 @@ ${corpo2}
     const righe = (sql) => {
       try {
         const r = db2.exec(sql)[0];
-        return r ? r.values.map((v) => Object.fromEntries(r.columns.map((c, i2) => [c, v[i2]]))) : [];
+        return r ? r.values.map((v) => Object.fromEntries(r.columns.map((c, i3) => [c, v[i3]]))) : [];
       } catch {
         return [];
       }
@@ -16523,7 +16523,7 @@ ${corpo2}
         if (r.Circa) e.circa = true;
         if (r.Cancellato) e.cancellato = true;
         if (r.Wiki) e.wiki = r.Wiki;
-        if (r.Altri) e.altri = String(r.Altri).split(";").map((x2) => x2.trim()).filter(Boolean);
+        if (r.Altri) e.altri = String(r.Altri).split(";").map((x3) => x3.trim()).filter(Boolean);
         if (r.Lat != null && r.Lon != null) e.luogo = [r.Lat, r.Lon];
         return e;
       });
@@ -16542,11 +16542,11 @@ ${corpo2}
         }
         const loc = /^https:\/\/media\.locale\/(\d+)/.exec(m?.immagine?.url ?? "");
         if (loc) {
-          const x2 = media.get(Number(loc[1]));
-          const url = x2?.origine ?? m.immagine.grande;
-          if (x2 && url) {
+          const x3 = media.get(Number(loc[1]));
+          const url = x3?.origine ?? m.immagine.grande;
+          if (x3 && url) {
             m.immagine.url = url;
-            immagini.push({ chiave: url, valore: new Blob([new Uint8Array(x2.dati)], { type: x2.mime }) });
+            immagini.push({ chiave: url, valore: new Blob([new Uint8Array(x3.dati)], { type: x3.mime }) });
           } else if (m.immagine.grande) m.immagine.url = m.immagine.grande;
           else delete m.immagine;
         }
@@ -16560,6 +16560,987 @@ ${corpo2}
     }
   }
 
+  // node_modules/fflate/esm/browser.js
+  var u82 = Uint8Array;
+  var u162 = Uint16Array;
+  var i322 = Int32Array;
+  var fleb2 = new u82([
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    0,
+    /* unused */
+    0,
+    0,
+    /* impossible */
+    0
+  ]);
+  var fdeb2 = new u82([
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    /* unused */
+    0,
+    0
+  ]);
+  var clim2 = new u82([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
+  var freb2 = function(eb, start) {
+    var b = new u162(31);
+    for (var i3 = 0; i3 < 31; ++i3) {
+      b[i3] = start += 1 << eb[i3 - 1];
+    }
+    var r = new i322(b[30]);
+    for (var i3 = 1; i3 < 30; ++i3) {
+      for (var j = b[i3]; j < b[i3 + 1]; ++j) {
+        r[j] = j - b[i3] << 5 | i3;
+      }
+    }
+    return { b, r };
+  };
+  var _a2 = freb2(fleb2, 2);
+  var fl2 = _a2.b;
+  var revfl2 = _a2.r;
+  fl2[28] = 258, revfl2[258] = 28;
+  var _b2 = freb2(fdeb2, 0);
+  var fd2 = _b2.b;
+  var revfd2 = _b2.r;
+  var rev2 = new u162(32768);
+  for (i2 = 0; i2 < 32768; ++i2) {
+    x2 = (i2 & 43690) >> 1 | (i2 & 21845) << 1;
+    x2 = (x2 & 52428) >> 2 | (x2 & 13107) << 2;
+    x2 = (x2 & 61680) >> 4 | (x2 & 3855) << 4;
+    rev2[i2] = ((x2 & 65280) >> 8 | (x2 & 255) << 8) >> 1;
+  }
+  var x2;
+  var i2;
+  var hMap2 = (function(cd, mb, r) {
+    var s = cd.length;
+    var i3 = 0;
+    var l = new u162(mb);
+    for (; i3 < s; ++i3) {
+      if (cd[i3])
+        ++l[cd[i3] - 1];
+    }
+    var le = new u162(mb);
+    for (i3 = 1; i3 < mb; ++i3) {
+      le[i3] = le[i3 - 1] + l[i3 - 1] << 1;
+    }
+    var co;
+    if (r) {
+      co = new u162(1 << mb);
+      var rvb = 15 - mb;
+      for (i3 = 0; i3 < s; ++i3) {
+        if (cd[i3]) {
+          var sv = i3 << 4 | cd[i3];
+          var r_1 = mb - cd[i3];
+          var v = le[cd[i3] - 1]++ << r_1;
+          for (var m = v | (1 << r_1) - 1; v <= m; ++v) {
+            co[rev2[v] >> rvb] = sv;
+          }
+        }
+      }
+    } else {
+      co = new u162(s);
+      for (i3 = 0; i3 < s; ++i3) {
+        if (cd[i3]) {
+          co[i3] = rev2[le[cd[i3] - 1]++] >> 15 - cd[i3];
+        }
+      }
+    }
+    return co;
+  });
+  var flt2 = new u82(288);
+  for (i2 = 0; i2 < 144; ++i2)
+    flt2[i2] = 8;
+  var i2;
+  for (i2 = 144; i2 < 256; ++i2)
+    flt2[i2] = 9;
+  var i2;
+  for (i2 = 256; i2 < 280; ++i2)
+    flt2[i2] = 7;
+  var i2;
+  for (i2 = 280; i2 < 288; ++i2)
+    flt2[i2] = 8;
+  var i2;
+  var fdt2 = new u82(32);
+  for (i2 = 0; i2 < 32; ++i2)
+    fdt2[i2] = 5;
+  var i2;
+  var flrm2 = /* @__PURE__ */ hMap2(flt2, 9, 1);
+  var fdrm2 = /* @__PURE__ */ hMap2(fdt2, 5, 1);
+  var max2 = function(a) {
+    var m = a[0];
+    for (var i3 = 1; i3 < a.length; ++i3) {
+      if (a[i3] > m)
+        m = a[i3];
+    }
+    return m;
+  };
+  var bits2 = function(d, p, m) {
+    var o = p / 8 | 0;
+    return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
+  };
+  var bits162 = function(d, p) {
+    var o = p / 8 | 0;
+    return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
+  };
+  var shft2 = function(p) {
+    return (p + 7) / 8 | 0;
+  };
+  var slc2 = function(v, s, e) {
+    if (s == null || s < 0)
+      s = 0;
+    if (e == null || e > v.length)
+      e = v.length;
+    return new u82(v.subarray(s, e));
+  };
+  var ec2 = [
+    "unexpected EOF",
+    "invalid block type",
+    "invalid length/literal",
+    "invalid distance",
+    "stream finished",
+    "no stream handler",
+    ,
+    // determined by compression function
+    "no callback",
+    "invalid UTF-8 data",
+    "invalid extra field",
+    "date not in range 1980-2099",
+    "filename too long",
+    "stream finishing",
+    "invalid zip data",
+    // determined by unknown compression method
+    "comment too long"
+  ];
+  var err2 = function(ind, msg, nt) {
+    var e = new Error(msg || ec2[ind]);
+    e.code = ind;
+    if (Error.captureStackTrace)
+      Error.captureStackTrace(e, err2);
+    if (!nt)
+      throw e;
+    return e;
+  };
+  var inflt2 = function(dat, st, buf, dict) {
+    var sl = dat.length, dl = dict ? dict.length : 0, tbts = sl * 8;
+    var noBuf = !buf, fst = st.i;
+    var resize = noBuf || fst != 2;
+    var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
+    if (!sl || final && !lm)
+      return noBuf ? new u82(0) : buf.subarray(0, st.b || 0);
+    if (noBuf)
+      buf = new u82(sl * 3);
+    var cbuf = function(l2) {
+      var bl = buf.length;
+      if (l2 > bl) {
+        var nbuf = new u82(Math.max(bl * 2, l2));
+        nbuf.set(buf);
+        buf = nbuf;
+      }
+    };
+    do {
+      if (!lm) {
+        final = bits2(dat, pos, 1);
+        var type = bits2(dat, pos + 1, 3);
+        pos += 3;
+        if (!type) {
+          var s = shft2(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
+          if (t > sl) {
+            if (fst)
+              err2(0);
+            break;
+          }
+          if (resize)
+            cbuf(bt + l);
+          buf.set(dat.subarray(s, Math.min(t, s + buf.length - bt)), bt);
+          st.b = bt += l, st.p = pos = t * 8, st.f = final;
+          continue;
+        } else if (type == 1)
+          lm = flrm2, dm = fdrm2, lbt = 9, dbt = 5;
+        else if (type == 2) {
+          var hLit = bits2(dat, pos, 31) + 257, hcLen = bits2(dat, pos + 10, 15) + 4;
+          var tl = hLit + bits2(dat, pos + 5, 31) + 1;
+          pos += 14;
+          var ldt = new u82(tl);
+          var clt = new u82(19);
+          for (var i3 = 0; i3 < hcLen; ++i3) {
+            clt[clim2[i3]] = bits2(dat, pos + i3 * 3, 7);
+          }
+          pos += hcLen * 3;
+          var clb = max2(clt), clbmsk = (1 << clb) - 1;
+          var clm = hMap2(clt, clb, 1);
+          for (var i3 = 0; i3 < tl; ) {
+            var r = clm[bits2(dat, pos, clbmsk)];
+            pos += r & 15;
+            var s = r >> 4;
+            if (s < 16) {
+              ldt[i3++] = s;
+            } else {
+              var c = 0, n = 0;
+              if (s == 16)
+                n = 3 + bits2(dat, pos, 3), pos += 2, c = ldt[i3 - 1];
+              else if (s == 17)
+                n = 3 + bits2(dat, pos, 7), pos += 3;
+              else if (s == 18)
+                n = 11 + bits2(dat, pos, 127), pos += 7;
+              while (n--)
+                ldt[i3++] = c;
+            }
+          }
+          var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
+          lbt = max2(lt);
+          dbt = max2(dt);
+          lm = hMap2(lt, lbt, 1);
+          dm = hMap2(dt, dbt, 1);
+        } else
+          err2(1);
+        if (pos > tbts) {
+          if (fst)
+            err2(0);
+          break;
+        }
+      }
+      if (resize)
+        cbuf(bt + 131072);
+      var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1;
+      var lpos = pos;
+      for (; ; lpos = pos) {
+        var c = lm[bits162(dat, pos) & lms], sym = c >> 4;
+        pos += c & 15;
+        if (pos > tbts) {
+          if (fst)
+            err2(0);
+          break;
+        }
+        if (!c)
+          err2(2);
+        if (sym < 256)
+          buf[bt++] = sym;
+        else if (sym == 256) {
+          lpos = pos, lm = null;
+          break;
+        } else {
+          var add = sym - 254;
+          if (sym > 264) {
+            var i3 = sym - 257, b = fleb2[i3];
+            add = bits2(dat, pos, (1 << b) - 1) + fl2[i3];
+            pos += b;
+          }
+          var d = dm[bits162(dat, pos) & dms], dsym = d >> 4;
+          if (!d)
+            err2(3);
+          pos += d & 15;
+          var dt = fd2[dsym];
+          if (dsym > 3) {
+            var b = fdeb2[dsym];
+            dt += bits162(dat, pos) & (1 << b) - 1, pos += b;
+          }
+          if (pos > tbts) {
+            if (fst)
+              err2(0);
+            break;
+          }
+          if (resize)
+            cbuf(bt + 131072);
+          var end = bt + add;
+          if (bt < dt) {
+            var shift = dl - dt, dend = Math.min(dt, end);
+            if (shift + bt < 0)
+              err2(3);
+            for (; bt < dend; ++bt)
+              buf[bt] = dict[shift + bt];
+          }
+          for (; bt < end; ++bt)
+            buf[bt] = buf[bt - dt];
+        }
+      }
+      st.l = lm, st.p = lpos, st.b = bt, st.f = final;
+      if (lm)
+        final = 1, st.m = lbt, st.d = dm, st.n = dbt;
+    } while (!final && (resize || bt < buf.length));
+    return bt != buf.length && noBuf ? slc2(buf, 0, bt) : buf.subarray(0, bt);
+  };
+  var et2 = /* @__PURE__ */ new u82(0);
+  var b22 = function(d, b) {
+    return d[b] | d[b + 1] << 8;
+  };
+  var b42 = function(d, b) {
+    return (d[b] | d[b + 1] << 8 | d[b + 2] << 16 | d[b + 3] << 24) >>> 0;
+  };
+  var b82 = function(d, b) {
+    return b42(d, b) + b42(d, b + 4) * 4294967296;
+  };
+  function inflateSync2(data, opts) {
+    return inflt2(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
+  }
+  var td2 = typeof TextDecoder != "undefined" && /* @__PURE__ */ new TextDecoder();
+  var tds = 0;
+  try {
+    td2.decode(et2, { stream: true });
+    tds = 1;
+  } catch (e) {
+  }
+  var dutf82 = function(d) {
+    for (var r = "", i3 = 0; ; ) {
+      var c = d[i3++];
+      var eb = (c > 127) + (c > 223) + (c > 239);
+      if (i3 + eb > d.length)
+        return { s: r, r: slc2(d, i3 - 1) };
+      if (!eb)
+        r += String.fromCharCode(c);
+      else if (eb == 3) {
+        c = ((c & 15) << 18 | (d[i3++] & 63) << 12 | (d[i3++] & 63) << 6 | d[i3++] & 63) - 65536, r += String.fromCharCode(55296 | c >> 10, 56320 | c & 1023);
+      } else if (eb & 1)
+        r += String.fromCharCode((c & 31) << 6 | d[i3++] & 63);
+      else
+        r += String.fromCharCode((c & 15) << 12 | (d[i3++] & 63) << 6 | d[i3++] & 63);
+    }
+  };
+  function strFromU82(dat, latin1) {
+    if (latin1) {
+      var r = "";
+      for (var i3 = 0; i3 < dat.length; i3 += 16384)
+        r += String.fromCharCode.apply(null, dat.subarray(i3, i3 + 16384));
+      return r;
+    } else if (td2) {
+      return td2.decode(dat);
+    } else {
+      var _a3 = dutf82(dat), s = _a3.s, r = _a3.r;
+      if (r.length)
+        err2(8);
+      return s;
+    }
+  }
+  var slzh2 = function(d, b) {
+    return b + 30 + b22(d, b + 26) + b22(d, b + 28);
+  };
+  var dzs = function(d, u, c) {
+    return u ? strFromU82(d) : c ? c(d) : strFromU82(d, true);
+  };
+  var rzd = function(e) {
+    return new Date((e >> 25) + 1980, (e >> 21 & 15) - 1, e >> 16 & 31, e >> 11 & 31, e >> 5 & 63, (e & 31) << 1);
+  };
+  var zh2 = function(d, b, c) {
+    var fnl = b22(d, b + 28), efl = b22(d, b + 30), fn = dzs(d.subarray(b + 46, b + 46 + fnl), b22(d, b + 8) & 2048, c), es = b + 46 + fnl;
+    var _a3 = z64hs2(d, es, efl, b42(d, b + 20), b42(d, b + 24), b42(d, b + 42)), sc = _a3[0], su = _a3[1], off = _a3[2];
+    return [b22(d, b + 10), rzd(b42(d, b + 12)), sc, su, fn, es + efl + b22(d, b + 32), b42(d, b + 38), off];
+  };
+  var z64hs2 = function(d, b, l, sc, su, off) {
+    var nsc = sc == 4294967295, nsu = su == 4294967295, noff = off == 4294967295, e = b + l;
+    var nf = nsc + nsu + noff;
+    if (nf) {
+      for (; b + 4 < e; b += 4 + b22(d, b + 2)) {
+        if (b22(d, b) == 1) {
+          return [
+            nsc ? b82(d, b + 4 + 8 * nsu) : sc,
+            nsu ? b82(d, b + 4) : su,
+            noff ? b82(d, b + 4 + 8 * (nsu + nsc)) : off,
+            1
+          ];
+        }
+      }
+    }
+    return [sc, su, off, 0];
+  };
+  function unzipSync2(data, opts) {
+    var files = /* @__PURE__ */ Object.create(null);
+    var l = data.length;
+    var e = l - 22;
+    for (; b42(data, e) != 101010256; --e) {
+      if (e < 0 || l - e > 65558)
+        err2(13);
+    }
+    ;
+    var c = b22(data, e + 8);
+    var o = b42(data, e + 16);
+    if (b42(data, e - 20) == 117853008) {
+      var ze = b82(data, e - 12);
+      if (b42(data, ze) == 101075792) {
+        c = b42(data, ze + 32);
+        o = b82(data, ze + 48);
+      }
+    }
+    if (!c)
+      return files;
+    var fltr = opts && opts.filter;
+    var fnd = opts && opts.filenameDecoder;
+    for (var i3 = 0; i3 < c; ++i3) {
+      var _a3 = zh2(data, o, fnd), c_1 = _a3[0], mtm = _a3[1], sc = _a3[2], su = _a3[3], fn = _a3[4], no = _a3[5], ea = _a3[6], off = _a3[7], b = slzh2(data, off);
+      o = no;
+      if (o > l || b + sc > l || c_1 == 8 && su > sc * 1032)
+        err2(13);
+      if (!fltr || fltr({
+        name: fn,
+        compression: c_1,
+        mtime: mtm,
+        attrs: ea,
+        size: sc,
+        originalSize: su
+      })) {
+        if (!c_1)
+          files[fn] = slc2(data, b, b + sc);
+        else if (c_1 == 8)
+          files[fn] = inflateSync2(data.subarray(b, b + sc), { out: new u82(su) });
+        else
+          err2(14, "unknown compression type " + c_1);
+      }
+    }
+    return files;
+  }
+
+  // src/word.ts
+  var W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  var R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  function leggiXml(file, nome) {
+    const b = file[nome];
+    return b ? new DOMParser().parseFromString(strFromU82(b), "application/xml") : void 0;
+  }
+  function paragrafiDocx(byte) {
+    let file;
+    try {
+      file = unzipSync2(byte, { filter: (f) => f.name.startsWith("word/") });
+    } catch {
+      throw new Error("il file non \xE8 un documento Word (.docx)");
+    }
+    const doc = leggiXml(file, "word/document.xml");
+    if (!doc) throw new Error("il file non \xE8 un documento Word (.docx)");
+    const nomiStili = /* @__PURE__ */ new Map();
+    const stili = leggiXml(file, "word/styles.xml");
+    if (stili) for (const s of Array.from(stili.getElementsByTagNameNS(W, "style"))) {
+      const n = s.getElementsByTagNameNS(W, "name")[0]?.getAttributeNS(W, "val");
+      const id = s.getAttributeNS(W, "styleId");
+      if (id && n) nomiStili.set(id, n.toLowerCase());
+    }
+    const link = /* @__PURE__ */ new Map();
+    const rels = leggiXml(file, "word/_rels/document.xml.rels");
+    if (rels) for (const r of Array.from(rels.getElementsByTagName("Relationship"))) {
+      if ((r.getAttribute("Type") ?? "").endsWith("/hyperlink")) link.set(r.getAttribute("Id"), r.getAttribute("Target") ?? "");
+    }
+    const testoRun = (r) => {
+      let s = "";
+      for (const x3 of Array.from(r.childNodes)) {
+        if (x3.namespaceURI !== W) continue;
+        if (x3.localName === "t") s += x3.textContent ?? "";
+        else if (x3.localName === "tab") s += "	";
+      }
+      return s;
+    };
+    const out = [];
+    for (const p of Array.from(doc.getElementsByTagNameNS(W, "p"))) {
+      const idStile = p.getElementsByTagNameNS(W, "pStyle")[0]?.getAttributeNS(W, "val") ?? "";
+      let testo = "";
+      for (const el of Array.from(p.childNodes)) {
+        if (el.namespaceURI !== W) continue;
+        if (el.localName === "r") testo += testoRun(el);
+        else if (el.localName === "hyperlink") {
+          const t = Array.from(el.getElementsByTagNameNS(W, "r")).map(testoRun).join("");
+          const url = link.get(el.getAttributeNS(R, "id") ?? "");
+          testo += url && !url.includes("redlink=1") && !/\/wiki\/\d+$/.test(url) ? `[${t}](${url})` : t;
+        } else if (el.localName === "ins" || el.localName === "smartTag") {
+          testo += Array.from(el.getElementsByTagNameNS(W, "r")).map(testoRun).join("");
+        }
+      }
+      out.push({ stile: nomiStili.get(idStile) ?? idStile.toLowerCase(), testo });
+    }
+    return out;
+  }
+  var ROMANI = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  function romano2(s) {
+    let tot = 0, prec = 0;
+    for (const ch of s.split("").reverse()) {
+      const v = ROMANI[ch];
+      tot = v < prec ? tot - v : tot + v;
+      prec = Math.max(prec, v);
+    }
+    return tot;
+  }
+  function slug(s) {
+    return s.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+  }
+  var num = (s) => parseFloat(s.replace(/\./g, "").replace(",", "."));
+  var ANNI_FA = 2e3;
+  var SEP = String.raw`\s*[-–]\s*`;
+  var AC = String.raw`\s*a\.?\s*C\.?`;
+  var DC = String.raw`\s*d\.?\s*C\.?`;
+  var RE_FA = new RegExp(String.raw`^(?:ca\.?\s*)?(\d+(?:[.,]\d+)?)(?:${SEP}(\d+(?:[.,]\d+)?))?\s*(miliardi|milioni)?\s*(?:di\s+)?anni\s+fa[:\s]*`, "i");
+  var RE_SECOLO = new RegExp(String.raw`^(?:(inizio|fine|verso la fine del|verso la fine|metà)\s+(?:del\s+)?)?([IVXLC]+)\s+secolo(${AC})?\s*(?:\(([^)]*)\))?[:\s]*`, "i");
+  var RE_INIZIO = /^inizio\s+(\d{3,4})\s*(?:\(([IVXLC]+)\s+secolo\))?[:\s]*/i;
+  var RE_ANNO = new RegExp(String.raw`^(?:ca\.?\s*)?(\d{1,5})(?:\s*[\\/]\s*\d{1,5})?(?:\s*ca\.?)?(?:(?<ac1>${AC})|(?<dc1>${DC}))?(?:\s*ca\.?)?` + String.raw`(?:${SEP}(?<b>\d{1,5})(?:(?<ac2>${AC})|(?<dc2>${DC}))?)?(?:\s*ca\.?)?(?=[\s:.,]|$)[:\s.,]*`, "i");
+  function leggiData(testo, contestoAc) {
+    const t = testo.trim();
+    let circa = /^ca\.?\s/.test(t);
+    let m = RE_FA.exec(t);
+    if (m && (m[3] || m[0].includes("anni fa"))) {
+      const mult = { miliardi: 1e9, milioni: 1e6 }[(m[3] ?? "").toLowerCase()] ?? 1;
+      const a = num(m[1]) * mult, b = m[2] ? num(m[2]) * mult : void 0;
+      const eta = b ? Math.max(a, b) : a;
+      return [{ a: Math.round(ANNI_FA - eta) }, void 0, true, t.slice(m[0].length)];
+    }
+    m = RE_INIZIO.exec(t);
+    if (m) return [{ a: parseInt(m[1]) }, void 0, true, t.slice(m[0].length)];
+    m = RE_SECOLO.exec(t);
+    if (m) {
+      const n = romano2(m[2].toUpperCase());
+      const ac2 = !!m[3] || contestoAc;
+      const quando = (m[1] ?? "").toLowerCase();
+      const [a0, a1] = ac2 ? [1 - n * 100, 1 - (n - 1) * 100] : [(n - 1) * 100 + 1, n * 100];
+      const resto = t.slice(m[0].length);
+      if (quando.includes("fine")) return [{ a: a1 - 15 }, void 0, true, resto];
+      if (quando.includes("inizio")) return [{ a: a0 }, void 0, true, resto];
+      return [{ a: a0 }, { a: a1 }, true, resto];
+    }
+    m = RE_ANNO.exec(t);
+    if (m) {
+      const g = m.groups ?? {};
+      const a = parseInt(m[1]);
+      let b = g.b ? parseInt(g.b) : void 0;
+      const acA = !!g.ac1 || !!g.ac2 && !g.dc1 || contestoAc && !g.dc1;
+      const acB = g.dc2 ? false : !!g.ac2 || acA;
+      if (/\bca\b/i.test(m[0])) circa = true;
+      if (b !== void 0 && !acB && b < a) {
+        const sa = String(a), sb = String(b);
+        b = parseInt(sa.slice(0, sa.length - sb.length) + sb);
+      }
+      const resto = t.slice(m[0].length);
+      if (a === 0) return [{ a: 1 }, void 0, true, resto];
+      let inizio = { a: acA ? 1 - a : a };
+      let fine2 = b !== void 0 ? { a: acB ? 1 - b : b } : void 0;
+      if (fine2 && fine2.a < inizio.a) [inizio, fine2] = [fine2, inizio];
+      return [inizio, fine2, circa, resto];
+    }
+    return void 0;
+  }
+  var PAROLE = [
+    ["cinema", ["tempi moderni", "ossessione di visconti", "rashomon", "dolce vita", "l'avventura", "close up", "kiarostami", "kurosawa"]],
+    ["musica", [
+      "monteverdi",
+      "handel",
+      "vivaldi",
+      "bach",
+      "mozart",
+      "beethoven",
+      "wagner",
+      "verdi",
+      "bellini",
+      "bizet",
+      "puccini",
+      "mahler",
+      "rachmaninoff",
+      "grieg",
+      "couperin",
+      "rimsky",
+      "stravinsky",
+      "khachaturian",
+      "ravel",
+      "ciaikovsky",
+      "britten",
+      "de musica",
+      "ordo virtutum",
+      "traviata",
+      "tosca",
+      "norma di",
+      "carmen",
+      "sinfonia",
+      "concerto per"
+    ]],
+    ["arte", [
+      "van eyck",
+      "lorenzetti",
+      "raffaello",
+      "giorgione",
+      "veduta di",
+      "ara pacis",
+      "stonehnge",
+      "stonehenge",
+      "stendardo di ur",
+      "grotte di lascaux",
+      "dipinti rupestri",
+      "impressionista",
+      "monet",
+      "renoir",
+      "hopper",
+      "rodin",
+      "taj mahal",
+      "basilica",
+      "battistero",
+      "ca\u2019 rezzonico",
+      "sfinge",
+      "piramid",
+      "pittori",
+      "lapis niger",
+      "partenone",
+      "palazzi di cnosso"
+    ]],
+    ["letteratura", [
+      "scrive",
+      "pubblica",
+      "pubblicazione",
+      "composizione",
+      "composto",
+      "canzoniere",
+      "decameron",
+      "divina commedia",
+      "vangelo",
+      "annales",
+      "epopea",
+      "teogonia",
+      "satyricon",
+      "metamorfosi",
+      "notti attiche",
+      "storia vera",
+      "historia",
+      "chronica",
+      "chanson",
+      "yvain",
+      "cantico",
+      "cronaca",
+      "res gestae",
+      "peregrinatio",
+      "vulgata",
+      "le confessioni",
+      "prima edizione",
+      "canti di",
+      "principe di machiavelli",
+      "orlando furioso",
+      "everyman",
+      "doctor faustus",
+      "macbeth",
+      "locandiera",
+      "ossian",
+      "il giorno di parini",
+      "sonetti",
+      "prolegomeni",
+      "dramma",
+      "tragedia",
+      "simposio",
+      "le storie",
+      "ab urbe condita",
+      "placiti",
+      "istoria",
+      "giambo",
+      "un tram chiamato",
+      "mimesis",
+      "massage",
+      "morte dell\u2019autore",
+      "cos\xEC parl\xF2",
+      "luce d\u2019agosto",
+      "iscrizione",
+      "papiro",
+      "manifesto",
+      "leviatano",
+      "scienza nuova",
+      "almanack",
+      "enciclopedia",
+      "dei delitti",
+      "ricchezza delle nazioni",
+      "rivendicazione",
+      "saggio sul principio",
+      "fenomenologia",
+      "il mondo come volont\xE0",
+      "democrazia in america",
+      "il capitale",
+      "interpretazione dei sogni",
+      "l\u2019etica protestante",
+      "riforma sociale",
+      "guittone"
+    ]],
+    ["scienza", [
+      "inventa",
+      "invenzione",
+      "copernico",
+      "newton",
+      "galileo",
+      "darwin",
+      "caratteri mobili",
+      "macchina a vapore",
+      "alfabeto",
+      "universit\xE0",
+      "primo uomo sulla luna",
+      "ferro",
+      "fuoco",
+      "metallo",
+      "carta.",
+      "la carta",
+      "carte di piri reis",
+      "domesticat",
+      "cattedra",
+      "si laurea"
+    ]],
+    ["natura", ["eruzione", "tsunami", "cratere", "vesuvio"]]
+  ];
+  var escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  var REGOLE = PAROLE.map(([cat, parole]) => [cat, parole.map((p) => new RegExp(String.raw`(?<![\p{L}\p{N}_’'])` + escRe(p) + (p.endsWith(".") || p.endsWith(" ") ? "" : String.raw`(?![\p{L}\p{N}_])`), "u"))]);
+  var PERSONE = /^(nasce|nascono|muore|vive|è imperatore|é zar|regna)(?![\p{L}\p{N}_])/iu;
+  var IMPORTANTI = [
+    "formazione della terra",
+    "prime forme di vita",
+    "genere homo",
+    "invenzione della scrittura",
+    "fondazione di roma",
+    "nasce ges\xF9",
+    "caduta impero romano d'occidente",
+    "incoronazione carlo magno",
+    "colombo sbarca",
+    "presa della bastiglia",
+    "prima guerra mondiale",
+    "primo uomo sulla luna",
+    "caduta muro di berlino",
+    "rivoluzione francese",
+    "magna charta",
+    "caratteri mobili",
+    "de revolutionibus",
+    "divina commedia",
+    "torri gemelle",
+    "seconda guerra mondiale",
+    "cratere di chicxulub"
+  ];
+  var ETICHETTE = {
+    natura: "natura",
+    cosmo: "natura",
+    storia: "storia",
+    scienza: "scienza",
+    arte: "arte",
+    musica: "musica",
+    letteratura: "letteratura",
+    libri: "letteratura",
+    cinema: "cinema",
+    film: "cinema",
+    personaggi: "personaggi",
+    persone: "personaggi"
+  };
+  function categoria(testo, sezione) {
+    let t = testo.toLowerCase();
+    if (sezione === "geologia") return "natura";
+    if (t.includes("verdi") && !testo.includes("Verdi")) t = t.replace(/verdi/g, "");
+    for (const [cat, re] of REGOLE) if (re.some((r) => r.test(t))) return cat;
+    if (PERSONE.test(testo) && !/^(nasce|nascono)\s+(civiltà|il regno|regno|l'impero|l’impero|la civiltà|urss)/.test(t)) return "personaggi";
+    return "storia";
+  }
+  function titoloDa(testo) {
+    let t = testo.replace(/^[ :\-–.\t]+|[ :\-–.\t]+$/g, "");
+    t = t.replace(/\s*\([^)]*\)/g, "");
+    const sep = /(?<=[a-zà-ù)])\.\s|:\s|;\s|\s→\s|\s->\s|\s\*/.exec(t);
+    if (sep) t = t.slice(0, sep.index);
+    t = t.replace(/^[ .,]+|[ .,]+$/g, "");
+    if (t.length > 80) {
+      const c = t.slice(0, 77);
+      t = c.slice(0, c.lastIndexOf(" ") > 0 ? c.lastIndexOf(" ") : 77) + "\u2026";
+    }
+    return t ? t[0].toUpperCase() + t.slice(1) : t;
+  }
+  var senzaLink = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  var chiaveRiga = (testo) => senzaLink(testo).toLowerCase().replace(/\s+/g, " ").trim().slice(0, 50);
+  function eventiDaParagrafi(paragrafi) {
+    const eventi = [];
+    let sezione = "geologia", contestoAc = false;
+    let annoCorrente;
+    let continuaDescrizione = false;
+    let descrizioneDi;
+    const usati = /* @__PURE__ */ new Set();
+    const aggiungi = (inizio, fine2, circa, grezzo) => {
+      let pulito = grezzo.replace(/\s+/g, " ").replace(/^[ :\-–\t]+|[ :\-–\t]+$/g, "");
+      if (!pulito) return;
+      let cat;
+      const et3 = /\s*#([\p{L}]+)\s*$/u.exec(pulito);
+      if (et3 && ETICHETTE[et3[1].toLowerCase()]) {
+        cat = ETICHETTE[et3[1].toLowerCase()];
+        pulito = pulito.slice(0, et3.index);
+      }
+      const tit = titoloDa(senzaLink(pulito));
+      cat ?? (cat = categoria(pulito, sezione));
+      const imp = IMPORTANTI.some((k2) => pulito.toLowerCase().includes(k2)) ? 1 : fine2 ? 2 : 3;
+      const base = "t-" + slug(tit);
+      let id = base, k = 2;
+      while (usati.has(id)) id = `${base}-${k++}`;
+      usati.add(id);
+      const ev = { id, titolo: tit, inizio, categoria: cat, importanza: imp, testo: pulito[0].toUpperCase() + pulito.slice(1) };
+      if (fine2 && fine2.a !== inizio.a) ev.fine = fine2;
+      if (circa) ev.circa = true;
+      eventi.push(ev);
+      continuaDescrizione = tit.toLowerCase().startsWith("magna charta");
+    };
+    for (const p of paragrafi) {
+      const testo = p.testo.trim();
+      if (!testo) continue;
+      if (p.stile.startsWith("heading") || p.stile === "title") {
+        const livello = p.stile === "title" ? 0 : parseInt(p.stile.split(" ").pop() ?? "9");
+        const maiuscolo = testo.toUpperCase();
+        if (livello === 1) {
+          sezione = maiuscolo.includes("GEOCRONOLOGIA") ? "geologia" : "storia";
+          contestoAc = sezione === "storia" && (maiuscolo.includes("PREISTORIA") || maiuscolo.includes("ANTICA"));
+        }
+        const m = /^(.+?)\s*\((.+)\)\s*$/.exec(testo);
+        const parti = m && /\d/.test(m[2]) ? m[2].split(/\s+[–-]\s+/) : [];
+        if (m && parti.length >= 2) {
+          const nome = m[1].trim().toLowerCase().replace(/^./, (c) => c.toUpperCase());
+          const a = parti[0].trim(), b = parti.slice(1).join(" - ").trim().split("/")[0];
+          const ia = a.includes("milioni") ? { a: Math.round(ANNI_FA - num(a.split(/\s+/)[0]) * 1e6) } : { a: 1 - Math.trunc(num(a.split(/\s+/)[0])) };
+          const ib = { a: 1 - Math.trunc(num(b.replace(/[^\d.]/g, ""))) };
+          aggiungi(ia, ib, true, nome);
+          const ev = eventi[eventi.length - 1];
+          if (ev) {
+            ev.importanza = 2;
+            ev.categoria = "storia";
+            ev.testo = `${nome}.`;
+            descrizioneDi = ev;
+          }
+        } else descrizioneDi = void 0;
+        annoCorrente = void 0;
+        continue;
+      }
+      if (sezione === "storia" && testo.startsWith("0 nasce")) contestoAc = false;
+      const info = leggiData(testo, contestoAc);
+      if (info) {
+        descrizioneDi = void 0;
+        const [inizio, fine2, circa, resto] = info;
+        annoCorrente = [inizio, circa];
+        if (resto.replace(/[ :\-–\t]/g, "")) aggiungi(inizio, fine2, circa, resto);
+        if (testo.startsWith("0 nasce")) contestoAc = false;
+        continue;
+      }
+      if (continuaDescrizione && eventi.length) {
+        eventi[eventi.length - 1].testo += " " + testo;
+        continue;
+      }
+      if (descrizioneDi && !annoCorrente) {
+        descrizioneDi.testo += " " + testo;
+        continue;
+      }
+      if (annoCorrente && sezione === "storia") aggiungi({ ...annoCorrente[0] }, void 0, annoCorrente[1], testo);
+    }
+    return eventi;
+  }
+  function novitaDaDocx(byte, esistenti, chiaviNote) {
+    const tutti2 = eventiDaParagrafi(paragrafiDocx(byte));
+    const chiavi = /* @__PURE__ */ new Set([...chiaviNote, ...esistenti.map((e) => chiaveRiga(e.testo))]);
+    const ids = new Set(esistenti.map((e) => e.id));
+    const nuovi = [];
+    for (const e of tutti2) {
+      const k = chiaveRiga(e.testo);
+      if (chiavi.has(k)) continue;
+      chiavi.add(k);
+      let id = e.id, n = 2;
+      while (ids.has(id)) id = `${e.id}-${n++}`;
+      ids.add(id);
+      nuovi.push({ ...e, id });
+    }
+    return { nuovi, righe: tutti2.length };
+  }
+
+  // src/aggiorna.ts
+  var CHIAVE = "file-word";
+  var puoRicordare = typeof window.showOpenFilePicker === "function";
+  async function aggiornaDa(file) {
+    const byte = new Uint8Array(await file.arrayBuffer());
+    const [base, miei2] = await Promise.all([leggiBase(), leggiEventi()]);
+    const note = new Set(await leggi("varie", "righe-word") ?? []);
+    const { nuovi, righe } = novitaDaDocx(byte, [...base, ...miei2], note);
+    await scriviMolti("base", nuovi.map((e) => ({ chiave: e.id, valore: e })));
+    for (const e of nuovi) note.add(chiaveRiga(e.testo));
+    await scrivi("varie", "righe-word", [...note]);
+    return { aggiunti: nuovi, righe, nome: file.name };
+  }
+  async function fileRicordato() {
+    return leggi("varie", CHIAVE).catch(() => void 0);
+  }
+  var dimenticaFile = () => togli("varie", CHIAVE);
+  async function scegliFile() {
+    if (puoRicordare) {
+      let handle;
+      try {
+        [handle] = await window.showOpenFilePicker({
+          id: "appunti-word",
+          types: [{ description: "Documento Word", accept: { "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] } }]
+        });
+      } catch {
+        return void 0;
+      }
+      const f = await handle.getFile();
+      await scrivi("varie", CHIAVE, { handle, nome: f.name, modificato: f.lastModified });
+      return f;
+    }
+    return new Promise((ok) => {
+      const i3 = document.createElement("input");
+      i3.type = "file";
+      i3.accept = ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+      i3.onchange = () => ok(i3.files?.[0]);
+      i3.click();
+    });
+  }
+  async function controllaFileRicordato(conClic = false) {
+    const r = await fileRicordato();
+    if (!r?.handle) return "nessuno";
+    let stato = await r.handle.queryPermission?.({ mode: "read" });
+    if (stato !== "granted") {
+      if (!conClic) return "permesso";
+      stato = await r.handle.requestPermission?.({ mode: "read" });
+      if (stato !== "granted") return "permesso";
+    }
+    let f;
+    try {
+      f = await r.handle.getFile();
+    } catch {
+      return "sparito";
+    }
+    if (f.lastModified === r.modificato && !conClic) return "uguale";
+    const esito = await aggiornaDa(f);
+    await scrivi("varie", CHIAVE, { ...r, nome: f.name, modificato: f.lastModified });
+    return esito;
+  }
+
   // src/nastro.ts
   function calcolaTacche(T, X, larghezza, spazio) {
     const out = [];
@@ -16567,8 +17548,8 @@ ${corpo2}
     for (let guardia = 0; x0 < larghezza + spazio && guardia < 500; guardia++) {
       const t0 = T(x0), t1 = T(x0 + spazio);
       let scelta = null;
-      for (let i2 = UNITA.length - 1; i2 >= 0; i2--) {
-        const u = UNITA[i2];
+      for (let i3 = UNITA.length - 1; i3 >= 0; i3--) {
+        const u = UNITA[i3];
         if (u.anni > (t1 - t0) * 50) continue;
         const tt = taccaSuccessiva(t0, u);
         if (tt <= t1) {
@@ -16648,14 +17629,14 @@ ${corpo2}
     X(t) {
       return (this.scala.u(t) - this.c) * this.z + this.W / 2;
     }
-    T(x2) {
-      return this.scala.t((x2 - this.W / 2) / this.z + this.c);
+    T(x3) {
+      return this.scala.t((x3 - this.W / 2) / this.z + this.c);
     }
     xU(u) {
       return (u - this.c) * this.z + this.W / 2;
     }
-    uX(x2) {
-      return (x2 - this.W / 2) / this.z + this.c;
+    uX(x3) {
+      return (x3 - this.W / 2) / this.z + this.c;
     }
     limita() {
       this.z = Math.min(this.zMax, Math.max(this.zMin, this.z));
@@ -16665,11 +17646,11 @@ ${corpo2}
       this.c = lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, this.c));
     }
     /** Zoom di un fattore mantenendo fermo il punto x dello schermo. */
-    zoomIn(fattore, x2 = this.W / 2) {
-      const u = this.uX(x2);
+    zoomIn(fattore, x3 = this.W / 2) {
+      const u = this.uX(x3);
       this.z *= fattore;
       this.limita();
-      this.c = u - (x2 - this.W / 2) / this.z;
+      this.c = u - (x3 - this.W / 2) / this.z;
       this.limita();
       this.ridisegna();
     }
@@ -16719,9 +17700,9 @@ ${corpo2}
     }
     /** Porta un evento al centro dell'area libera, con `vicini` eventi per lato visibili. */
     volaA(ev, vicini = 3) {
-      const i2 = this.eventi.indexOf(ev);
-      const a = this.eventi[Math.max(0, i2 - vicini)].u;
-      const b = this.eventi[Math.min(this.eventi.length - 1, i2 + vicini)].u;
+      const i3 = this.eventi.indexOf(ev);
+      const a = this.eventi[Math.max(0, i3 - vicini)].u;
+      const b = this.eventi[Math.min(this.eventi.length - 1, i3 + vicini)].u;
       const uFine = ev.uFine ?? ev.u;
       const span = Math.max(b - a, uFine - ev.u, 1e-9);
       const libero = this.W - this.margineDestro;
@@ -16766,68 +17747,68 @@ ${corpo2}
       });
     }
     disegna() {
-      const ctx = this.ctx, W = this.W, H = this.H;
+      const ctx = this.ctx, W2 = this.W, H = this.H;
       if (!this.scala) return;
-      ctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W2, H);
       this.rettangoli = [];
       const asseY = Math.round(H * 0.6);
-      const tacche = calcolaTacche((x2) => this.T(x2), (t) => this.X(t), W, 110);
+      const tacche = calcolaTacche((x3) => this.T(x3), (t) => this.X(t), W2, 110);
       ctx.font = `11.5px ${FONT}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       for (const tc of tacche) {
-        const x2 = Math.round(tc.x) + 0.5;
+        const x3 = Math.round(tc.x) + 0.5;
         ctx.strokeStyle = "rgba(46,44,41,0.055)";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(x2, 0);
-        ctx.lineTo(x2, H);
+        ctx.moveTo(x3, 0);
+        ctx.lineTo(x3, H);
         ctx.stroke();
         ctx.strokeStyle = COLORE_TENUE;
         ctx.beginPath();
-        ctx.moveTo(x2, asseY);
-        ctx.lineTo(x2, asseY + 6);
+        ctx.moveTo(x3, asseY);
+        ctx.lineTo(x3, asseY + 6);
         ctx.stroke();
         ctx.fillStyle = COLORE_TENUE;
-        ctx.fillText(tc.testo, x2, asseY + 9);
+        ctx.fillText(tc.testo, x3, asseY + 9);
       }
       const x0anno = this.X(1);
-      if (x0anno > 0 && x0anno < W - this.margineDestro) {
-        const x2 = Math.round(x0anno) + 0.5;
+      if (x0anno > 0 && x0anno < W2 - this.margineDestro) {
+        const x3 = Math.round(x0anno) + 0.5;
         ctx.save();
         ctx.strokeStyle = "rgba(160,111,120,0.55)";
         ctx.lineWidth = 1.5;
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
-        ctx.moveTo(x2, 34);
-        ctx.lineTo(x2, H);
+        ctx.moveTo(x3, 34);
+        ctx.lineTo(x3, H);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.font = `600 12px ${FONT}`;
         const testo = "anno 0";
         const tw = ctx.measureText(testo).width;
         ctx.fillStyle = "#a06f78";
-        arrotondato(ctx, x2 - tw / 2 - 10, 10, tw + 20, 22, 11);
+        arrotondato(ctx, x3 - tw / 2 - 10, 10, tw + 20, 22, 11);
         ctx.fill();
         ctx.fillStyle = "#fff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(testo, x2, 21.5);
+        ctx.fillText(testo, x3, 21.5);
         ctx.font = `11.5px ${FONT}`;
         ctx.fillStyle = "#a06f78";
         ctx.textAlign = "right";
-        ctx.fillText("a.C.", x2 - tw / 2 - 16, 21.5);
+        ctx.fillText("a.C.", x3 - tw / 2 - 16, 21.5);
         ctx.textAlign = "left";
-        ctx.fillText("d.C.", x2 + tw / 2 + 16, 21.5);
+        ctx.fillText("d.C.", x3 + tw / 2 + 16, 21.5);
         ctx.restore();
       }
       ctx.strokeStyle = COLORE_INCHIOSTRO;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(0, asseY);
-      ctx.lineTo(W, asseY);
+      ctx.lineTo(W2, asseY);
       ctx.stroke();
-      const uSx = this.uX(-40), uDx = this.uX(W - this.margineDestro + 40);
+      const uSx = this.uX(-40), uDx = this.uX(W2 - this.margineDestro + 40);
       const attivi = (e) => this.categorieAttive.has(e.categoria);
       const corsiaP = 26, inizioP = asseY + 34;
       const maxCorsieP = Math.max(1, Math.floor((H - inizioP - 8) / corsiaP));
@@ -16836,7 +17817,7 @@ ${corpo2}
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       for (const e of periodiVis) {
-        const x0 = Math.max(-4, this.xU(e.u)), x1 = Math.min(W + 4, this.xU(e.uFine));
+        const x0 = Math.max(-4, this.xU(e.u)), x1 = Math.min(W2 + 4, this.xU(e.uFine));
         const w = Math.max(4, x1 - x0);
         ctx.font = `600 12px ${FONT}`;
         const testo = e.titolo;
@@ -16844,9 +17825,9 @@ ${corpo2}
         const etichettaDentro = tw + 16 <= w;
         const fine2 = etichettaDentro ? x0 + w : x0 + w + 8 + tw;
         let corsia = -1;
-        for (let i2 = 0; i2 < maxCorsieP; i2++) {
-          if (occP[i2].every(([a, b]) => fine2 + 6 < a || x0 - 6 > b)) {
-            corsia = i2;
+        for (let i3 = 0; i3 < maxCorsieP; i3++) {
+          if (occP[i3].every(([a, b]) => fine2 + 6 < a || x0 - 6 > b)) {
+            corsia = i3;
             break;
           }
         }
@@ -16880,12 +17861,12 @@ ${corpo2}
       const maxCorsie = Math.max(1, Math.floor((baseCarte - 70) / passoCorsia) + 1);
       const occ = Array.from({ length: maxCorsie }, () => []);
       const vis = this.puntuali.filter((e) => attivi(e) && e.u >= uSx && e.u <= uDx);
-      const uC = this.uX((W - this.margineDestro) / 2);
+      const uC = this.uX((W2 - this.margineDestro) / 2);
       const ordine = [...vis].sort((a, b) => (b.id === this.selezionato ? 1 : 0) - (a.id === this.selezionato ? 1 : 0) || a.importanza - b.importanza || Math.abs(a.u - uC) - Math.abs(b.u - uC));
       const conCarta = /* @__PURE__ */ new Set();
       const posizioni = [];
       for (const e of ordine) {
-        const x2 = this.xU(e.u);
+        const x3 = this.xU(e.u);
         ctx.font = `600 13px ${FONT}`;
         let titolo = e.titolo;
         const maxW = 230;
@@ -16895,43 +17876,43 @@ ${corpo2}
         ctx.font = `12px ${FONT}`;
         const wD = ctx.measureText(data).width;
         const w = Math.max(wT, wD) + 22;
-        const aSinistra = x2 - 10 + w > W - this.margineDestro - 6 && x2 - w + 10 > 0;
-        const x0 = aSinistra ? x2 - w + 10 : x2 - 10, x1 = x0 + w;
+        const aSinistra = x3 - 10 + w > W2 - this.margineDestro - 6 && x3 - w + 10 > 0;
+        const x0 = aSinistra ? x3 - w + 10 : x3 - 10, x1 = x0 + w;
         let corsia = -1;
-        for (let i2 = 0; i2 < maxCorsie; i2++) {
-          if (occ[i2].every(([a, b]) => x1 + 8 < a || x0 - 8 > b)) {
-            corsia = i2;
+        for (let i3 = 0; i3 < maxCorsie; i3++) {
+          if (occ[i3].every(([a, b]) => x1 + 8 < a || x0 - 8 > b)) {
+            corsia = i3;
             break;
           }
         }
         if (corsia < 0) continue;
         occ[corsia].push([x0, x1]);
-        for (let i2 = 0; i2 < corsia; i2++) occ[i2].push([x2 - 3, x2 + 3]);
+        for (let i3 = 0; i3 < corsia; i3++) occ[i3].push([x3 - 3, x3 + 3]);
         conCarta.add(e.id);
-        posizioni.push({ e, x: x2, x0, y: baseCarte - altCarta - corsia * passoCorsia, w, titolo, data });
+        posizioni.push({ e, x: x3, x0, y: baseCarte - altCarta - corsia * passoCorsia, w, titolo, data });
       }
       for (const e of vis) {
-        const x2 = this.xU(e.u);
+        const x3 = this.xU(e.u);
         const col = CATEGORIE[e.categoria].colore;
         const r = conCarta.has(e.id) ? e.importanza === 1 ? 5.5 : 4.5 : 3;
         ctx.fillStyle = col;
         ctx.globalAlpha = conCarta.has(e.id) ? 1 : 0.6;
         ctx.beginPath();
-        ctx.arc(x2, asseY, r, 0, Math.PI * 2);
+        ctx.arc(x3, asseY, r, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
-        if (!conCarta.has(e.id)) this.rettangoli.push({ x: x2 - 7, y: asseY - 7, w: 14, h: 14, ev: e });
+        if (!conCarta.has(e.id)) this.rettangoli.push({ x: x3 - 7, y: asseY - 7, w: 14, h: 14, ev: e });
       }
       for (const p of posizioni) {
-        const { e, x: x2, x0, y, w } = p;
+        const { e, x: x3, x0, y, w } = p;
         const col = CATEGORIE[e.categoria].colore;
         const sel = this.selezionato === e.id, hov = this.sopra === e.id;
         ctx.strokeStyle = col;
         ctx.globalAlpha = 0.7;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(Math.round(x2) + 0.5, y + altCarta);
-        ctx.lineTo(Math.round(x2) + 0.5, asseY - 6);
+        ctx.moveTo(Math.round(x3) + 0.5, y + altCarta);
+        ctx.lineTo(Math.round(x3) + 0.5, asseY - 6);
         ctx.stroke();
         ctx.globalAlpha = 1;
         ctx.save();
@@ -16972,7 +17953,7 @@ ${corpo2}
         }
         if (dopo) {
           ctx.textAlign = "right";
-          ctx.fillText(`${dopo.titolo} \xB7 ${testoData(dopo.inizio, dopo.circa)}  \u203A`, W - 44 - this.margineDestro, asseY - 10);
+          ctx.fillText(`${dopo.titolo} \xB7 ${testoData(dopo.inizio, dopo.circa)}  \u203A`, W2 - 44 - this.margineDestro, asseY - 10);
         }
       }
       const g1 = ctx.createLinearGradient(0, 0, 36, 0);
@@ -16980,16 +17961,16 @@ ${corpo2}
       g1.addColorStop(1, "rgba(246,243,238,0)");
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, 36, H);
-      const g2 = ctx.createLinearGradient(W - 36, 0, W, 0);
+      const g2 = ctx.createLinearGradient(W2 - 36, 0, W2, 0);
       g2.addColorStop(0, "rgba(246,243,238,0)");
       g2.addColorStop(1, "rgba(246,243,238,1)");
       ctx.fillStyle = g2;
-      ctx.fillRect(W - 36, 0, 36, H);
+      ctx.fillRect(W2 - 36, 0, 36, H);
     }
-    colpito(x2, y) {
-      for (let i2 = this.rettangoli.length - 1; i2 >= 0; i2--) {
-        const r = this.rettangoli[i2];
-        if (x2 >= r.x && x2 <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r.ev;
+    colpito(x3, y) {
+      for (let i3 = this.rettangoli.length - 1; i3 >= 0; i3--) {
+        const r = this.rettangoli[i3];
+        if (x3 >= r.x && x3 <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r.ev;
       }
       return null;
     }
@@ -17117,17 +18098,17 @@ ${corpo2}
       };
       this.animazione = requestAnimationFrame(passo);
     }
-    animaZoom(fattore, x2 = this.W / 2) {
-      const u = this.uX(x2);
+    animaZoom(fattore, x3 = this.W / 2) {
+      const u = this.uX(x3);
       const z1 = Math.min(this.zMax, Math.max(this.zMin, this.z * fattore));
-      const c1 = u - (x2 - this.W / 2) / z1;
+      const c1 = u - (x3 - this.W / 2) / z1;
       this.ferma();
       const c0 = this.c, z0 = this.z, t0 = performance.now();
       const passo = (ora) => {
         const s = Math.min(1, (ora - t0) / 280);
         const e = 1 - Math.pow(1 - s, 3);
         this.z = Math.exp(Math.log(z0) + (Math.log(z1) - Math.log(z0)) * e);
-        this.c = u - (x2 - this.W / 2) / this.z;
+        this.c = u - (x3 - this.W / 2) / this.z;
         if (s >= 1) {
           this.c = c1;
         }
@@ -17140,18 +18121,18 @@ ${corpo2}
       this.animazione = requestAnimationFrame(passo);
     }
   };
-  function arrotondato(ctx, x2, y, w, h, r) {
+  function arrotondato(ctx, x3, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
-    ctx.moveTo(x2 + r, y);
-    ctx.arcTo(x2 + w, y, x2 + w, y + h, r);
-    ctx.arcTo(x2 + w, y + h, x2, y + h, r);
-    ctx.arcTo(x2, y + h, x2, y, r);
-    ctx.arcTo(x2, y, x2 + w, y, r);
+    ctx.moveTo(x3 + r, y);
+    ctx.arcTo(x3 + w, y, x3 + w, y + h, r);
+    ctx.arcTo(x3 + w, y + h, x3, y + h, r);
+    ctx.arcTo(x3, y + h, x3, y, r);
+    ctx.arcTo(x3, y, x3 + w, y, r);
     ctx.closePath();
   }
-  function tronca(ctx, s, max2) {
-    while (s.length > 3 && ctx.measureText(s + "\u2026").width > max2) s = s.slice(0, -1);
+  function tronca(ctx, s, max3) {
+    while (s.length > 3 && ctx.measureText(s + "\u2026").width > max3) s = s.slice(0, -1);
     return s + "\u2026";
   }
 
@@ -17172,12 +18153,12 @@ ${corpo2}
       nodi.add(this.tMin);
       nodi.add(this.tMax);
       const etaMax = ANNO_PRESENTE + 50 - this.tMin;
-      for (let i2 = 0; i2 <= 400; i2++) {
-        const eta = Math.exp(Math.log(etaMax) * i2 / 400);
+      for (let i3 = 0; i3 <= 400; i3++) {
+        const eta = Math.exp(Math.log(etaMax) * i3 / 400);
         const t = ANNO_PRESENTE + 50 - eta;
         if (t > this.tMin && t < this.tMax) nodi.add(t);
       }
-      for (let i2 = 1; i2 < 50; i2++) nodi.add(ANNO_PRESENTE + 50 + (this.tMax - ANNO_PRESENTE - 50) * i2 / 50);
+      for (let i3 = 1; i3 < 50; i3++) nodi.add(ANNO_PRESENTE + 50 + (this.tMax - ANNO_PRESENTE - 50) * i3 / 50);
       const T = Array.from(nodi).filter((t) => t >= this.tMin && t <= this.tMax).sort((a, b) => a - b);
       const nE = ordinati.length;
       const cdf = (t) => {
@@ -17194,8 +18175,8 @@ ${corpo2}
       };
       const rif = ANNO_PRESENTE + 50;
       const lg = (t) => {
-        const x2 = t <= rif ? -Math.log1p(rif - t) : 0.35 * Math.log1p(t - rif);
-        return x2;
+        const x3 = t <= rif ? -Math.log1p(rif - t) : 0.35 * Math.log1p(t - rif);
+        return x3;
       };
       const lgMin = lg(this.tMin), lgMax = lg(this.tMax);
       const pTot = pesi.densita + pesi.log + pesi.lineare;
@@ -17205,7 +18186,7 @@ ${corpo2}
         const log = (lg(t) - lgMin) / (lgMax - lgMin);
         return (pesi.densita * dens + pesi.log * log + pesi.lineare * lin) / pTot;
       });
-      for (let i2 = 1; i2 < U.length; i2++) if (U[i2] <= U[i2 - 1]) U[i2] = U[i2 - 1] + 1e-12;
+      for (let i3 = 1; i3 < U.length; i3++) if (U[i3] <= U[i3 - 1]) U[i3] = U[i3 - 1] + 1e-12;
       const u0 = U[0], u1 = U[U.length - 1];
       this.nodiT = Float64Array.from(T);
       this.nodiU = Float64Array.from(U.map((u) => (u - u0) / (u1 - u0)));
@@ -17295,7 +18276,7 @@ ${corpo2}
   new ResizeObserver(ridimensionaMini).observe(mini);
   var pad = 14;
   var miniX = (u) => pad + u * (MW - 2 * pad);
-  var miniU = (x2) => (x2 - pad) / (MW - 2 * pad);
+  var miniU = (x3) => (x3 - pad) / (MW - 2 * pad);
   function disegnaMini() {
     if (!MW) return;
     mctx.clearRect(0, 0, MW, MH);
@@ -17305,14 +18286,14 @@ ${corpo2}
       if (!nastro.categorieAttive.has(e.categoria)) continue;
       conteggi[Math.min(n - 1, Math.max(0, Math.floor(e.u * n)))]++;
     }
-    const max2 = Math.max(1, ...conteggi);
+    const max3 = Math.max(1, ...conteggi);
     mctx.fillStyle = "#cfc7ba";
-    for (let i2 = 0; i2 < n; i2++) {
-      if (!conteggi[i2]) continue;
-      const h = 4 + (MH - 30) * 0.7 * Math.sqrt(conteggi[i2] / max2);
-      mctx.fillRect(pad + i2 * 3, MH - 22 - h, 2, h);
+    for (let i3 = 0; i3 < n; i3++) {
+      if (!conteggi[i3]) continue;
+      const h = 4 + (MH - 30) * 0.7 * Math.sqrt(conteggi[i3] / max3);
+      mctx.fillRect(pad + i3 * 3, MH - 22 - h, 2, h);
     }
-    const tacche = calcolaTacche((x2) => nastro.scala.t(miniU(x2)), (t) => miniX(nastro.scala.u(t)), MW, 120);
+    const tacche = calcolaTacche((x3) => nastro.scala.t(miniU(x3)), (t) => miniX(nastro.scala.u(t)), MW, 120);
     mctx.font = "10.5px 'Segoe UI', system-ui, sans-serif";
     mctx.fillStyle = "#8c857b";
     mctx.textAlign = "center";
@@ -17449,7 +18430,7 @@ ${corpo2}
   });
   var sceltaFile = document.createElement("input");
   sceltaFile.type = "file";
-  sceltaFile.accept = ".json,.db,.sqlite,application/json";
+  sceltaFile.accept = ".json,.db,.sqlite,.docx,application/json";
   sceltaFile.hidden = true;
   document.body.appendChild(sceltaFile);
   var esitoDati = $3("#esito-dati");
@@ -17459,6 +18440,11 @@ ${corpo2}
     sceltaFile.value = "";
     if (!f) return;
     esitoDati.textContent = "Importo\u2026";
+    if (/\.docx$/i.test(f.name)) {
+      esitoDati.textContent = "";
+      await daWord(f, esitoDati);
+      return;
+    }
     try {
       const r = await importa(f);
       const parti = [
@@ -17470,8 +18456,8 @@ ${corpo2}
       esitoDati.textContent = parti.length ? "Importati: " + parti.join(", ") + "." : "Il file non conteneva eventi.";
       chiudi();
       await leggiArchivio(true);
-    } catch (err2) {
-      esitoDati.textContent = "Non \xE8 stato possibile importare: " + (err2 instanceof Error ? err2.message : String(err2));
+    } catch (err3) {
+      esitoDati.textContent = "Non \xE8 stato possibile importare: " + (err3 instanceof Error ? err3.message : String(err3));
     }
   });
   var apriImporta = () => sceltaFile.click();
@@ -17482,13 +18468,86 @@ ${corpo2}
       const b = await creaBackup($3("#backup-contenuti").checked);
       scarica(b, nomeBackup());
       esitoDati.textContent = `Backup salvato (${(b.size / 1048576).toFixed(1).replace(".", ",")} MB).`;
-    } catch (err2) {
-      esitoDati.textContent = "Non \xE8 stato possibile creare il backup: " + (err2 instanceof Error ? err2.message : String(err2));
+    } catch (err3) {
+      esitoDati.textContent = "Non \xE8 stato possibile creare il backup: " + (err3 instanceof Error ? err3.message : String(err3));
     }
   });
+  var esitoWord = $3("#esito-word");
+  var testoNuovi = (r) => {
+    const n = r.aggiunti.length;
+    if (!n) return `Nessun evento nuovo in "${r.nome}".`;
+    const elenco = r.aggiunti.slice(0, 3).map((e) => e.titolo).join(", ") + (n > 3 ? "\u2026" : "");
+    return `${n === 1 ? "1 evento nuovo" : `${n} eventi nuovi`} da "${r.nome}": ${elenco}`;
+  };
+  async function daWord(f, dove) {
+    dove.textContent = "Leggo il documento\u2026";
+    try {
+      const r = await aggiornaDa(f);
+      dove.textContent = testoNuovi(r);
+      if (r.aggiunti.length) {
+        chiudi();
+        await leggiArchivio(false);
+      }
+    } catch (err3) {
+      dove.textContent = "Non \xE8 stato possibile leggere il documento: " + (err3 instanceof Error ? err3.message : String(err3));
+    }
+    mostraFileWord();
+  }
+  async function mostraFileWord() {
+    const r = await fileRicordato();
+    const p = $3("#file-word");
+    p.hidden = !r;
+    $3("#dimentica-word").hidden = !r;
+    if (r) p.textContent = `All'avvio la app controlla se "${r.nome}" \xE8 cambiato.`;
+  }
+  $3("#aggiorna-word").addEventListener("click", async () => {
+    const f = await scegliFile();
+    if (f) await daWord(f, esitoWord);
+  });
+  $3("#dimentica-word").addEventListener("click", async () => {
+    await dimenticaFile();
+    esitoWord.textContent = "";
+    mostraFileWord();
+  });
+  mostraFileWord();
+  var avviso = $3("#avviso");
+  var azioneAvviso;
+  function mostraAvviso(testo, azione) {
+    $3("#avviso-testo").textContent = testo;
+    const b = $3("#avviso-azione");
+    b.hidden = !azione;
+    if (azione) b.textContent = azione.nome;
+    azioneAvviso = azione?.fai;
+    avviso.hidden = false;
+    if (!azione) setTimeout(() => {
+      if ($3("#avviso-testo").textContent === testo) avviso.hidden = true;
+    }, 12e3);
+  }
+  $3("#avviso-azione").addEventListener("click", () => {
+    avviso.hidden = true;
+    azioneAvviso?.();
+  });
+  $3("#avviso-chiudi").addEventListener("click", () => {
+    avviso.hidden = true;
+  });
+  async function controllaWord(conClic = false) {
+    if (!puoRicordare) return;
+    try {
+      const r = await controllaFileRicordato(conClic);
+      if (r === "permesso") mostraAvviso("Ci sono appunti in Word da controllare.", { nome: "Controlla", fai: () => controllaWord(true) });
+      else if (r === "sparito") mostraAvviso("Non trovo pi\xF9 il documento Word degli appunti: sceglilo di nuovo dalle impostazioni.");
+      else if (typeof r === "object") {
+        if (r.aggiunti.length) {
+          await leggiArchivio(false);
+          mostraAvviso(testoNuovi(r));
+        } else if (conClic) mostraAvviso(testoNuovi(r));
+      }
+    } catch {
+    }
+  }
   var benvenuto = $3("#benvenuto");
-  function mostraBenvenuto(avviso) {
-    if (avviso) $3("#benvenuto-testo").textContent = avviso;
+  function mostraBenvenuto(avviso2) {
+    if (avviso2) $3("#benvenuto-testo").textContent = avviso2;
     benvenuto.hidden = false;
   }
   function chiudiBenvenuto() {
@@ -17544,14 +18603,14 @@ ${corpo2}
       chiediPersistenza();
     }
   }
-  leggiArchivio(true);
+  leggiArchivio(true).then(() => controllaWord());
   var inserimento = creaInserimento({
     eventi: () => nastro.eventi,
     ipertesto: (s) => ipertesto(s),
     esc: (s) => esc2(s),
     salva: async (e, nuovo) => {
       await salvaMio(e);
-      miei = [...miei.filter((x2) => x2.id !== e.id), e];
+      miei = [...miei.filter((x3) => x3.id !== e.id), e];
       ricaricaMantenendoVista();
       const n = indice.get(e.id);
       if (n) apri(n, nuovo);
@@ -17577,10 +18636,10 @@ ${corpo2}
       const { t, tFine, u, uFine, ...puro } = e;
       const segno = { ...puro, cancellato: true };
       await salvaMio(segno);
-      miei = [...miei.filter((x2) => x2.id !== id), segno];
+      miei = [...miei.filter((x3) => x3.id !== id), segno];
     } else {
       await eliminaMio(id);
-      miei = miei.filter((x2) => x2.id !== id);
+      miei = miei.filter((x3) => x3.id !== id);
     }
     chiudi();
     ricaricaMantenendoVista();
@@ -17619,10 +18678,10 @@ ${corpo2}
     const nelTesto = nastro.eventi.filter((e) => !nelTitolo.includes(e) && e.testo.toLowerCase().includes(q));
     const trovati = [...nelTitolo, ...nelTesto].slice(0, 8);
     selRis = 0;
-    trovati.forEach((e, i2) => {
+    trovati.forEach((e, i3) => {
       const li = document.createElement("li");
       li.innerHTML = `<span class="pallino" style="background:${CATEGORIE[e.categoria].colore}"></span><span class="rt">${esc2(e.titolo)}</span><span class="rd">${esc2(testoIntervallo(e.inizio, e.fine, e.circa))}</span>`;
-      li.classList.toggle("sel", i2 === 0);
+      li.classList.toggle("sel", i3 === 0);
       li.addEventListener("pointerdown", (ev) => {
         ev.preventDefault();
         apri(e, true);
@@ -17643,7 +18702,7 @@ ${corpo2}
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       selRis = (selRis + (e.key === "ArrowDown" ? 1 : -1) + items.length) % Math.max(1, items.length);
-      items.forEach((li, i2) => li.classList.toggle("sel", i2 === selRis));
+      items.forEach((li, i3) => li.classList.toggle("sel", i3 === selRis));
     } else if (e.key === "Enter" && items[selRis]) {
       items[selRis].dispatchEvent(new PointerEvent("pointerdown"));
     } else if (e.key === "Escape") chiudiRicerca();
@@ -17692,9 +18751,9 @@ ${corpo2}
     }
     nastro.selezionato = e.id;
     const cat = CATEGORIE[e.categoria];
-    const citatoDa = nastro.eventi.filter((x2) => x2.testo.includes(`[[${e.id}]]`) || x2.testo.includes(`[[${e.id}|`));
-    const i2 = nastro.eventi.indexOf(e);
-    const prec = nastro.eventi[i2 - 1], succ = nastro.eventi[i2 + 1];
+    const citatoDa = nastro.eventi.filter((x3) => x3.testo.includes(`[[${e.id}]]`) || x3.testo.includes(`[[${e.id}|`));
+    const i3 = nastro.eventi.indexOf(e);
+    const prec = nastro.eventi[i3 - 1], succ = nastro.eventi[i3 + 1];
     let html = `
     <div class="nav">
       <button id="indietro" ${passoStoria(-1) !== void 0 ? "" : "disabled"} title="Indietro">\u2039</button>
@@ -17723,7 +18782,7 @@ ${corpo2}
     if (e.luogo) html += `<li><a class="esterno" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${e.luogo[0]}&mlon=${e.luogo[1]}#map=8/${e.luogo[0]}/${e.luogo[1]}">Apri la mappa</a></li>`;
     html += `</ul>`;
     if (citatoDa.length) {
-      html += `<h3>Citato da</h3><ul class="link">` + citatoDa.map((x2) => `<li><a href="#" class="interno" data-id="${x2.id}">${esc2(x2.titolo)}</a></li>`).join("") + `</ul>`;
+      html += `<h3>Citato da</h3><ul class="link">` + citatoDa.map((x3) => `<li><a href="#" class="interno" data-id="${x3.id}">${esc2(x3.titolo)}</a></li>`).join("") + `</ul>`;
     }
     html += `<div class="vicini">
       ${prec ? `<a href="#" class="interno" data-id="${prec.id}">\u2190 ${esc2(prec.titolo)}</a>` : "<span></span>"}
@@ -17735,8 +18794,8 @@ ${corpo2}
     nastro.margineDestro = scheda.getBoundingClientRect().width < nastro.W * 0.6 ? scheda.getBoundingClientRect().width : 0;
     corpo.querySelectorAll("a.interno").forEach((a) => a.addEventListener("click", (ev) => {
       ev.preventDefault();
-      const x2 = indice.get(a.dataset.id);
-      if (x2) apri(x2, true);
+      const x3 = indice.get(a.dataset.id);
+      if (x3) apri(x3, true);
     }));
     $3("#chiudi").addEventListener("click", chiudi);
     $3("#modifica").addEventListener("click", () => {
@@ -17775,8 +18834,8 @@ ${corpo2}
     }
     if (vola) nastro.volaA(e);
     else {
-      const x2 = nastro.xU(e.u);
-      if (x2 > nastro.W - nastro.margineDestro - 40) nastro.vola(e.u + nastro.margineDestro / 2 / nastro.z, nastro.z, 500);
+      const x3 = nastro.xU(e.u);
+      if (x3 > nastro.W - nastro.margineDestro - 40) nastro.vola(e.u + nastro.margineDestro / 2 / nastro.z, nastro.z, 500);
       else nastro.ridisegna();
     }
   }
@@ -17790,8 +18849,8 @@ ${corpo2}
     for (const a of m.audio) h += `<div class="lettore"><span>\u{1F3A7} ${esc2(a.titolo)}</span><audio controls preload="none" src="${esc2(a.url)}"></audio></div>`;
     for (const v of m.video) h += `<div class="lettore"><video controls preload="metadata" src="${esc2(v.url)}"></video><span>${esc2(v.titolo)}</span></div>`;
     if (m.pagina?.estratto) {
-      const avviso = m.cercata ? `<span class="avviso">Voce trovata con una ricerca: potrebbe non essere quella giusta.</span>` : "";
-      h += `<blockquote class="estratto">${avviso}${esc2(m.pagina.estratto)}<a class="esterno" target="_blank" rel="noopener" href="${esc2(m.pagina.url)}">Continua su Wikipedia</a></blockquote>`;
+      const avviso2 = m.cercata ? `<span class="avviso">Voce trovata con una ricerca: potrebbe non essere quella giusta.</span>` : "";
+      h += `<blockquote class="estratto">${avviso2}${esc2(m.pagina.estratto)}<a class="esterno" target="_blank" rel="noopener" href="${esc2(m.pagina.url)}">Continua su Wikipedia</a></blockquote>`;
     }
     $3("#media-corpo").innerHTML = h;
     if (m.pagina) {

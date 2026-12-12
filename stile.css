@@ -361,3 +361,15 @@ button { white-space: nowrap; }
   #zoom-meno, #zoom-piu { display: none; }
 }
 .durata { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* avviso in basso */
+.avviso {
+  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 12px; max-width: min(640px, calc(100% - 24px));
+  padding: 10px 10px 10px 18px; font-size: 14.5px; line-height: 1.4;
+  background: var(--inchiostro); color: #fff; border-radius: 14px; box-shadow: 0 12px 40px rgba(46,44,41,.3);
+}
+.avviso[hidden] { display: none; }
+.avviso button:not(.primario) { background: transparent; border-color: transparent; color: #fff; }
+.avviso button:not(.primario):hover { background: rgba(255,255,255,.12); }
+#file-word[hidden], #dimentica-word[hidden] { display: none; }
