@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta name="description" content="Linea del tempo: cronologia scorrevole dalla formazione della Terra a oggi">
+  <title>Linea del tempo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icona.png">
+  <link rel="apple-touch-icon" href="icone/icona-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="stile.css?v=2.0.0">
+</head>
+<body>
+  <header>
+    <h1>Linea del tempo</h1>
+    <div class="ricerca">
+      <input id="cerca" type="search" placeholder="Cerca un evento…" title="Cerca un evento (scorciatoia: tasto /)" autocomplete="off">
+      <ul id="risultati" hidden></ul>
+    </div>
+    <div class="intervallo">
+      <div id="vista" class="vista"></div>
+      <div id="durata" class="durata"></div>
+    </div>
+    <select id="periodo" title="Vai a un'era o a un secolo"><option value="">Vai a…</option></select>
+    <div class="comandi">
+      <button id="nuovo-evento" class="testo primario" title="Inserisci un nuovo evento (N)">＋ Evento</button>
+      <button id="esporta" class="testo" title="Esporta in PDF o Word (E)">Esporta</button>
+      <button id="zoom-meno" title="Allontana (−)">−</button>
+      <button id="zoom-piu" title="Avvicina (+)">+</button>
+      <button id="intera" class="testo" title="Mostra l'intera linea (Home)">Intera linea</button>
+      <button id="apri-impostazioni" class="icona-btn" title="Impostazioni"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.56,4.49 L9.71,1.24 L14.29,1.24 L14.44,4.49 L17.29,6.13 L20.17,4.64 L22.46,8.60 L19.73,10.36 L19.73,13.64 L22.46,15.40 L20.17,19.36 L17.29,17.87 L14.44,19.51 L14.29,22.76 L9.71,22.76 L9.56,19.51 L6.71,17.87 L3.83,19.36 L1.54,15.40 L4.27,13.64 L4.27,10.36 L1.54,8.60 L3.83,4.64 L6.71,6.13Z M15.4,12 a3.4,3.4 0 1 0 -6.8,0 a3.4,3.4 0 1 0 6.8,0Z"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <canvas id="nastro"></canvas>
+    <aside id="scheda"><div id="scheda-corpo"></div></aside>
+    <div id="benvenuto" class="benvenuto" hidden>
+      <h2>Benvenuto nella Linea del tempo</h2>
+      <p id="benvenuto-testo">Su questo dispositivo non ci sono ancora eventi salvati: per ora vedi i dati di prova. Se hai un backup o il file dei dati, importalo.</p>
+      <div class="riga-pulsanti">
+        <button id="benvenuto-importa" class="testo primario">Importa dati…</button>
+        <button id="benvenuto-chiudi" class="testo">Più tardi</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <canvas id="minimappa"></canvas>
+    <div class="piede">
+      <div id="legenda"></div>
+    </div>
+  </footer>
+
+  <div id="impostazioni" class="velo" hidden>
+    <div class="finestra" role="dialog" aria-labelledby="tit-imp">
+      <div class="testa"><h2 id="tit-imp">Impostazioni</h2><button id="chiudi-impostazioni" title="Chiudi">✕</button></div>
+
+      <section>
+        <h3>Scala della linea</h3>
+        <label class="riga">
+          <span>Logaritmica</span>
+          <input id="densita" type="range" min="0" max="100" value="60">
+          <span>Densità degli eventi</span>
+        </label>
+        <p class="nota">Più a destra, più spazio ai periodi con molti eventi; più a sinistra, la scala segue l'età in modo regolare.</p>
+      </section>
+
+      <section>
+        <h3>Dati</h3>
+        <label class="spunta"><input id="dati-prova" type="checkbox"> Visualizza dati di prova</label>
+        <p class="nota">Gli eventi importati e quelli inseriti a mano sono sempre visibili, finché non li cancelli dalla loro scheda.</p>
+      </section>
+
+      <section>
+        <h3>Backup</h3>
+        <p class="nota">I dati restano in questo browser, su questo dispositivo. Salva ogni tanto un backup, e usalo per portare i dati su un altro computer, tablet o telefono.</p>
+        <label class="spunta piccola"><input id="backup-contenuti" type="checkbox" checked> Con le immagini e i contenuti scaricati (file più grande)</label>
+        <div class="riga-pulsanti">
+          <button id="backup" class="testo">Salva backup</button>
+          <button id="importa" class="testo">Importa…</button>
+        </div>
+        <p class="nota">Si possono importare un backup (.json) o il database dell'app per Windows (cronologia.db). Gli eventi con lo stesso nome vengono aggiornati, gli altri restano.</p>
+        <span id="esito-dati" class="nota"></span>
+      </section>
+
+      <section>
+        <h3>Wikipedia</h3>
+        <div class="scelte" id="lingua">
+          <label><input type="radio" name="lingua" value="it" checked> Italiano</label>
+          <label><input type="radio" name="lingua" value="en"> English</label>
+        </div>
+      </section>
+
+      <section>
+        <h3>Contenuti automatici</h3>
+        <label class="spunta"><input id="media-auto" type="checkbox" checked> Scarica immagini, testi, audio e video nella scheda evento</label>
+        <div class="riga-pulsanti">
+          <button id="svuota-cache" class="testo">Elimina i contenuti salvati</button>
+          <span id="esito-cache" class="nota"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="inserimento" class="velo" hidden>
+    <div class="finestra larga" role="dialog" aria-labelledby="tit-ins">
+      <div class="testa"><h2 id="tit-ins">Nuovo evento</h2><button id="chiudi-inserimento" title="Chiudi (Esc)">✕</button></div>
+      <div class="ins-griglia">
+        <form id="modulo-evento" autocomplete="off" novalidate>
+          <section>
+            <h3>Titolo sul nastro</h3>
+            <input id="ins-titolo" class="campo" maxlength="60" placeholder="Per esempio: Guerra di Troia" required>
+            <p class="nota">Breve: è il testo della chip. Il racconto completo va nella scheda, più sotto.</p>
+          </section>
+          <section>
+            <h3>Quando</h3>
+            <div class="segmenti" id="ins-tipo">
+              <label><input type="radio" name="tipo" value="momento" checked><span>Un momento</span></label>
+              <label><input type="radio" name="tipo" value="periodo"><span>Un periodo</span></label>
+            </div>
+            <div class="data-riga" data-quale="inizio">
+              <span class="etichetta">Inizio</span>
+              <input class="campo anno" type="number" min="1" step="1" placeholder="anno" required>
+              <select class="campo era"><option value="dc">d.C.</option><option value="ac">a.C.</option><option value="fa">anni fa</option></select>
+              <select class="campo mese"><option value="">mese</option></select>
+              <input class="campo giorno" type="number" min="1" max="31" placeholder="giorno">
+            </div>
+            <div class="data-riga" data-quale="fine" hidden>
+              <span class="etichetta">Fine</span>
+              <input class="campo anno" type="number" min="1" step="1" placeholder="anno">
+              <select class="campo era"><option value="dc">d.C.</option><option value="ac">a.C.</option><option value="fa">anni fa</option></select>
+              <select class="campo mese"><option value="">mese</option></select>
+              <input class="campo giorno" type="number" min="1" max="31" placeholder="giorno">
+            </div>
+            <label class="spunta piccola"><input id="ins-circa" type="checkbox"> Data approssimativa (circa)</label>
+          </section>
+          <section>
+            <h3>Categoria</h3>
+            <div id="ins-categorie" class="scelte-chip"></div>
+          </section>
+          <section>
+            <h3>Importanza</h3>
+            <div class="segmenti" id="ins-importanza">
+              <label><input type="radio" name="imp" value="1"><span>Grande</span></label>
+              <label><input type="radio" name="imp" value="2" checked><span>Media</span></label>
+              <label><input type="radio" name="imp" value="3"><span>Piccola</span></label>
+            </div>
+            <p class="nota">Gli eventi più importanti restano visibili anche con lo zoom lontano.</p>
+          </section>
+          <section>
+            <h3>Testo della scheda</h3>
+            <div class="barra-testo">
+              <div class="collega">
+                <input id="ins-collega" class="campo piccolo" type="search" placeholder="Collega un evento…">
+                <ul id="ins-collega-ris" hidden></ul>
+              </div>
+              <button type="button" id="ins-link" class="testo">Link esterno</button>
+            </div>
+            <textarea id="ins-testo" class="campo" rows="6" placeholder="Il racconto dell'evento. Puoi collegare altri eventi e pagine web."></textarea>
+          </section>
+          <section>
+            <h3>Wikipedia</h3>
+            <div class="riga-campo">
+              <input id="ins-wiki" class="campo" placeholder="Voce principale, per esempio: Guerra di Troia">
+              <a id="ins-wiki-apri" class="apri" target="_blank" rel="noopener" href="#" hidden>Apri ↗</a>
+            </div>
+            <input id="ins-altri" class="campo" placeholder="Altre voci, separate da punto e virgola: Iliade; Omero">
+            <p class="nota">Se lasci vuoto, la scheda cerca da sola la voce più adatta.</p>
+          </section>
+        </form>
+        <aside class="anteprima">
+          <h3>Anteprima</h3>
+          <div id="ins-chip" class="ant-chip"></div>
+          <div id="ins-scheda" class="ant-scheda"></div>
+        </aside>
+      </div>
+      <div class="piede-finestra">
+        <button type="button" id="ins-elimina" class="testo pericolo" hidden>Cancella evento</button>
+        <span id="ins-errore" class="errore"></span>
+        <span class="spazio"></span>
+        <button type="button" id="ins-annulla" class="testo">Annulla</button>
+        <button type="submit" form="modulo-evento" id="ins-salva" class="testo primario">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="esportazione" class="velo" hidden>
+    <div class="finestra media" role="dialog" aria-labelledby="tit-esp">
+      <div class="testa"><h2 id="tit-esp">Esporta</h2><button id="chiudi-esportazione" title="Chiudi (Esc)">✕</button></div>
+      <div class="esp-griglia">
+        <div>
+          <section>
+            <h3>Che cosa</h3>
+            <div class="esp-periodo">
+              <label class="spunta"><input type="radio" name="esp-periodo" value="tutta"> Tutta la linea</label>
+              <label class="spunta"><input type="radio" name="esp-periodo" value="vista"> Quello che vedi ora <span id="esp-vista" class="nota-in"></span></label>
+              <label class="spunta"><input type="radio" name="esp-periodo" value="periodo"> Un'era o un secolo</label>
+              <select id="esp-scelta" class="campo piccolo rientro"></select>
+              <label class="spunta"><input type="radio" name="esp-periodo" value="libero"> Dal … al …</label>
+              <div class="rientro esp-libero">
+              <span class="esp-da-a"><span>dal</span>
+              <input id="esp-da-anno" class="campo piccolo anno" type="number" min="0" step="1" placeholder="anno">
+              <select id="esp-da-era" class="campo piccolo"><option value="dc">d.C.</option><option value="ac">a.C.</option><option value="fa">anni fa</option></select>
+              <select id="esp-da-unita" class="campo piccolo" hidden><option value="1">anni fa</option><option value="1000">mila anni fa</option><option value="1000000">milioni di anni fa</option><option value="1000000000">miliardi di anni fa</option></select></span>
+              <span class="esp-da-a"><span>al</span>
+              <input id="esp-a-anno" class="campo piccolo anno" type="number" min="0" step="1" placeholder="anno">
+              <select id="esp-a-era" class="campo piccolo"><option value="dc">d.C.</option><option value="ac">a.C.</option><option value="fa">anni fa</option></select>
+              <select id="esp-a-unita" class="campo piccolo" hidden><option value="1">anni fa</option><option value="1000">mila anni fa</option><option value="1000000">milioni di anni fa</option><option value="1000000000">miliardi di anni fa</option></select></span>
+              </div>
+            </div>
+            <label class="spunta piccola"><input id="esp-in-corso" type="checkbox"> Anche periodi e vite iniziati prima e ancora in corso</label>
+          </section>
+          <section>
+            <h3>Categorie</h3>
+            <div id="esp-categorie" class="scelte-chip"></div>
+            <div class="riga-pulsanti piccoli"><button type="button" id="esp-tutte" class="testo">Tutte</button><button type="button" id="esp-nessuna" class="testo">Nessuna</button></div>
+          </section>
+          <section>
+            <h3>Importanza</h3>
+            <div class="segmenti">
+              <label><input type="radio" name="esp-importanza" value="3"><span>Tutti</span></label>
+              <label><input type="radio" name="esp-importanza" value="2"><span>Grandi e medi</span></label>
+              <label><input type="radio" name="esp-importanza" value="1"><span>Solo grandi</span></label>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section>
+            <h3>Contenuto</h3>
+            <div class="segmenti">
+              <label><input type="radio" name="esp-contenuto" value="elenco"><span>Solo elenco</span></label>
+              <label><input type="radio" name="esp-contenuto" value="testo"><span>Con il testo</span></label>
+              <label><input type="radio" name="esp-contenuto" value="immagini"><span>Testo e immagini</span></label>
+            </div>
+            <label id="esp-riga-collegamenti" class="spunta piccola"><input id="esp-collegamenti" type="checkbox"> Collegamenti a Wikipedia e alle altre fonti</label>
+            <label id="esp-riga-estratto" class="spunta piccola"><input id="esp-estratto" type="checkbox"> Riassunto di Wikipedia</label>
+            <label id="esp-riga-scarica" class="spunta piccola"><input id="esp-scarica" type="checkbox"> Scarica immagini e riassunti che mancano (più lento)</label>
+            <p class="nota">Senza questa spunta si usano le immagini e i riassunti già visti nelle schede.</p>
+          </section>
+          <section>
+            <h3>Raggruppa</h3>
+            <div class="segmenti">
+              <label><input type="radio" name="esp-ordine" value="epoca"><span>Per era e secolo</span></label>
+              <label><input type="radio" name="esp-ordine" value="categoria"><span>Per categoria</span></label>
+              <label><input type="radio" name="esp-ordine" value="data"><span>Nessuno</span></label>
+            </div>
+          </section>
+          <section>
+            <h3>Documento</h3>
+            <input id="esp-titolo" class="campo" maxlength="120" placeholder="Titolo del documento">
+            <div class="segmenti formato">
+              <label><input type="radio" name="esp-formato" value="pdf"><span>PDF</span></label>
+              <label><input type="radio" name="esp-formato" value="docx"><span>Word (.docx)</span></label>
+            </div>
+            <p id="esp-nota-pdf" class="nota">Il PDF si crea dalla finestra di stampa: scegli "Salva come PDF".</p>
+          </section>
+        </div>
+      </div>
+      <div class="piede-finestra">
+        <span id="esp-conteggio" class="nota"></span>
+        <span id="esp-stato" class="nota"></span>
+        <span class="spazio"></span>
+        <button type="button" id="esp-annulla" class="testo">Annulla</button>
+        <button type="button" id="esp-esporta" class="testo primario">Esporta…</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/app.js?v=2.0.0"></script>
+</body>
+</html>
